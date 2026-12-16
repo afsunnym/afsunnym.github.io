@@ -1,0 +1,18 @@
+name: pr-review
+
+on:
+  pull_request:
+
+concurrency:
+  group: ${{ gitea.workflow }}-${{ gitea.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  review:
+    uses: pino/ci/.gitea/workflows/pr-review.yml@master
+    secrets:
+      GITEA_TOKEN: ${{ secrets.GITEA_TOKEN }}
