@@ -1,0 +1,40 @@
+---
+title: "Sustainable Mobility in a 15-Minute City"
+description: "An agent-based model of multi-destination daily trips under a 15-minute accessibility constraint."
+categories: [Agent-Based Modelling, Mobility, Urban Analytics]
+date: "2025-05-06"
+---
+
+## Overview
+
+This NetLogo model asks how **urban form and amenity layout shape sustainable, time-constrained daily mobility**. Residents navigate a 41×41 grid city organised around a central cross-street network, completing multi-destination days — home → work/school/health → shop/leisure → home — where every trip phase must fit inside a 15-minute deadline.
+
+Agents choose walking or cycling at each phase. Those who cannot reach a destination in time stop and turn non-compliant, so the model reproduces patterns of trip completion, mode choice and the spatial clustering of compliant versus non-compliant residents as the density of homes and amenities changes.
+
+The model follows the **ODD protocol** (Grimm et al.), documented in the downloadable protocol below.
+
+## Run the model
+
+Interactive NetLogo Web export — press **Setup**, then **Go**, and adjust homes, amenities and the trip deadline from the interface panel.
+
+<div class="model-frame">
+<iframe src="model.html" title="15-minute city NetLogo model" height="760" style="width:100%; border:1px solid #dee2e6; border-radius:.25rem;"></iframe>
+</div>
+
+If the model does not load in your browser, [open it in a new tab](model.html){.btn .btn-sm .btn-outline-primary}.
+
+## Method in brief
+
+| Element | Specification |
+|---|---|
+| Entities | Globals, patches (land use), turtles (resident agents) |
+| Grid | 41 × 41 blocks, central cross-street network |
+| Time | 1 tick = 1 simulated minute |
+| Trip phases | Primary → secondary → neighbourhood waypoint → home |
+| Mode rule | Walk if ≤ 15 ticks, cycle if ≤ 30 ticks, otherwise stop |
+| Parameters | Number of homes, number of amenities, trip deadline |
+
+## Files
+
+- [ODD protocol (PDF)](15-min-city_protocol.pdf){.btn .btn-sm .btn-primary}
+- [Model source — NetLogo HTML export](model.html){.btn .btn-sm .btn-outline-primary}

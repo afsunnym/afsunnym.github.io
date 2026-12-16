@@ -1,0 +1,54 @@
+---
+title: "Zagulba Resort"
+description: "Competition-winning resort masterplan on the site of a former Soviet sanatorium."
+categories: [Architecture]
+date: "2022-06-01"
+---
+
+| | |
+|---|---|
+| Location | Absheron, Azerbaijan |
+| Year | 2022 |
+| Practice | Foglie D'alloro |
+| Role | 3D modelling, visualisation, post-production |
+| Outcome | Competition winner; in design development |
+| Team | Nargiz Mammadova, Aziza Hashimova, Khatin Mammadova, Amina Abbasova |
+
+## Overview
+
+The concept responds to the former sanatorium that once occupied the site — built in the Soviet period, abandoned and partly demolished in 2011.
+
+Our proposal won the competition and is now in architectural design development, with construction expected to start in the second half of next year. I developed the individual 3D models of the hotel, villas and apartments, assembled the overall SketchUp model of the site, and produced the render visualisations and post-production.
+
+The 92.7 ha site is organised by functional zoning, a masterplan of hotel, premium and mid-segment villas, townhouses, guesthouses and cafés, a circulation analysis of main and secondary roads and stone-slab pathways, and phased walking times between destinations.
+
+## Drawings
+
+Location and site analysis, zoning, masterplan, circulation, typology studies and views: pages 24–33 of the portfolio.
+
+```{=html}
+<div class="flipbook" data-flipbook>
+  <div class="flipbook-spread active">
+    <img src="img/page-24.jpg" alt="Portfolio page 24" loading="lazy">
+    <img src="img/page-25.jpg" alt="Portfolio page 25" loading="lazy">
+  </div>
+  <div class="flipbook-spread">
+    <img src="img/page-26.jpg" alt="Portfolio page 26" loading="lazy">
+    <img src="img/page-27.jpg" alt="Portfolio page 27" loading="lazy">
+  </div>
+  <div class="flipbook-spread">
+    <img src="img/page-28.jpg" alt="Portfolio page 28" loading="lazy">
+    <img src="img/page-29.jpg" alt="Portfolio page 29" loading="lazy">
+  </div>
+  <div class="flipbook-spread">
+    <img src="img/page-30.jpg" alt="Portfolio page 30" loading="lazy">
+    <img src="img/page-31.jpg" alt="Portfolio page 31" loading="lazy">
+  </div>
+  <div class="flipbook-spread">
+    <img src="img/page-32.jpg" alt="Portfolio page 32" loading="lazy">
+    <img src="img/page-33.jpg" alt="Portfolio page 33" loading="lazy">
+  </div>
+</div>
+```
+
+[Open portfolio PDF, page 24](../../../assets/arch-portfolio-2026.pdf#page=24){.btn .btn-outline-primary}

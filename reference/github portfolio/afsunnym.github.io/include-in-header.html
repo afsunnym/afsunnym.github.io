@@ -1,0 +1,62 @@
+<style>
+.flipbook { margin: 1.5rem 0; }
+.flipbook-spread { display: none; gap: 4px; align-items: stretch; }
+.flipbook-spread.active { display: flex; }
+.flipbook-spread img {
+  width: calc(50% - 2px);
+  height: auto;
+  border: 1px solid #dee2e6;
+  background: #fff;
+}
+.flipbook-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: .75rem;
+}
+.flipbook-bar button {
+  font: inherit;
+  line-height: 1;
+  padding: .35rem .8rem;
+  border: 1px solid #ced4da;
+  border-radius: .25rem;
+  background: #fff;
+  cursor: pointer;
+}
+.flipbook-bar button:disabled { opacity: .4; cursor: default; }
+.flipbook-counter { font-variant-numeric: tabular-nums; color: #6c757d; }
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("[data-flipbook]").forEach((book) => {
+    book.insertAdjacentHTML("beforeend",
+      '<div class="flipbook-bar">' +
+      '<button type="button" data-prev aria-label="Previous spread">&#8592;</button>' +
+      '<span class="flipbook-counter" data-counter></span>' +
+      '<button type="button" data-next aria-label="Next spread">&#8594;</button>' +
+      '</div>');
+    const spreads = Array.from(book.querySelectorAll(".flipbook-spread"));
+    const counter = book.querySelector("[data-counter]");
+    const prev = book.querySelector("[data-prev]");
+    const next = book.querySelector("[data-next]");
+    let i = 0;
+    const show = () => {
+      spreads.forEach((s, n) => s.classList.toggle("active", n === i));
+      counter.textContent = `${i + 1} / ${spreads.length}`;
+      prev.disabled = i === 0;
+      next.disabled = i === spreads.length - 1;
+    };
+    prev.addEventListener("click", () => { if (i > 0) { i--; show(); } });
+    next.addEventListener("click", () => { if (i < spreads.length - 1) { i++; show(); } });
+    document.addEventListener("keydown", (e) => {
+      if (book.offsetParent === null) return;
+      const r = book.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      if (e.key === "ArrowLeft" && i > 0) { i--; show(); }
+      if (e.key === "ArrowRight" && i < spreads.length - 1) { i++; show(); }
+    });
+    show();
+  });
+});
+</script>

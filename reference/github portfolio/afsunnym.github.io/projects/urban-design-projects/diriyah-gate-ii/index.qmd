@@ -1,0 +1,37 @@
+---
+title: "Diriyah Gate II"
+description: "Collaborative urban study establishing architectural identity and design codes for a UNESCO World Heritage setting."
+categories: [Urban Design]
+date: "2023-06-01"
+---
+
+| | |
+|---|---|
+| Location | Diriyah, Saudi Arabia |
+| Year | 2023 |
+| Practice | ADS74 (Netherlands) |
+| Role | Urban research, vernacular analysis, design-code synthesis |
+| Team | Alessandro de Santis, Thomai Papadopoulou, Martino Greco, Paola Tovar, Abdulmajeed Omoine, Beril Gungormez |
+
+## Overview
+
+Phase two of the Diriyah Gate project, a major urban development initiative carried out as a collaborative study with internationally known architectural and urban design studios. The objective was a cohesive architectural identity and a set of design codes that celebrate and preserve the cultural heritage of Diriyah, a UNESCO World Heritage Site.
+
+My role was urban research, analysis of the local architectural vernacular, and the synthesis of design principles guiding future development while keeping cultural authenticity — working closely with multidisciplinary teams on guidelines balancing innovation and tradition across materiality, spatial organisation and public realm design.
+
+Because the project is confidential, visual material is limited; the contribution was a framework supporting sustainable growth that honours Diriyah's historical significance.
+
+## Drawings
+
+Restricted — pages 38–39 of the portfolio carry the written summary only.
+
+```{=html}
+<div class="flipbook" data-flipbook>
+  <div class="flipbook-spread active">
+    <img src="img/page-38.jpg" alt="Portfolio page 38" loading="lazy">
+    <img src="img/page-39.jpg" alt="Portfolio page 39" loading="lazy">
+  </div>
+</div>
+```
+
+[Open portfolio PDF, page 38](../../../assets/arch-portfolio-2026.pdf#page=38){.btn .btn-outline-primary}

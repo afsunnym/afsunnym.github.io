@@ -1,0 +1,135 @@
+---
+title: "Social Mixing in São Paulo: Entropy of Economic and Functional Diversity"
+description: "A 15-minute, hexagon-level view of economic group and trip motive diversity across the São Paulo Metropolitan Region, built from the 2023 origin-destination survey."
+categories: [Spatial Data Science, Mobility, Urban Analytics]
+date: "2025-08-22"
+---
+
+| | |
+|---|---|
+| Study area | São Paulo Metropolitan Region, urbanised extent (MapBiomas 2022) |
+| Data | 2023 Origin-Destination Survey, Metrô SP: 143,038 trips, 79,000 residents, expansion weighted |
+| Spatial unit | H3 level 9 hexagon, mean area 105,332 m² |
+| Temporal unit | 96 intervals of 15 minutes across the day |
+| Groups | BCCE classes A, B1/B2, C1/C2, D/E |
+| Metrics | Shannon entropy in bits, LISA with 999 permutations |
+| Code and data | [github.com/afsunnym/ucl-mres-thesis](https://github.com/afsunnym/ucl-mres-thesis) |
+
+## Overview
+
+Residential segregation statistics describe where people live. Daily mobility decides where they spend the hours of the day, and with whom. This project asks the second question on one grid: every sampled resident is placed in a hexagon for every 15-minute interval of the day, so the composition of a place can be measured while it is used, not only when it is slept in.
+
+Two entropy measures are computed on the same grid. The first is the economic composition of the people present in a hexagon in a given interval. The second is the mix of trip activities themselves, using the survey's motive codes. Both return a local evenness in bits, which compared across space and time shows where the composition of a place is evenly mixed and where a single group or activity dominates.
+
+The work is a Master of Research dissertation at the Centre for Advanced Spatial Analysis, UCL. The page is a method and data showcase: the maps below are exploratory output, and the section on limits sets out what the current version does and does not support.
+
+## Data
+
+The São Paulo Origin-Destination Survey is the largest mobility database in Latin America. The 2023 edition was collected between August 2023 and May 2024, with 111,000 addresses listed, 74,000 households visited, and 32,000 households retained. The released sample covers 79,000 residents and 143,038 trips, and carries per-person and per-trip expansion factors that scale it back to the metropolitan population.
+
+Each record holds the home location, socioeconomic class, trip origin and destination coordinates, times, purpose and mode. The survey samples stratified by income, so a handful of persons in a hexagon can stand for thousands of residents.
+
+Everything is placed on a single H3 level 9 tessellation: hexagons of about 105,332 m², clipped to the 2022 MapBiomas urbanised extent, giving 19,797 units that span the dense core and the peripheral districts of the region.
+
+## Method
+
+### Person, time and location
+
+The survey is a trip table; the analysis needs a presence table. Each record was expanded into a Person-Time-Trip frame (PTTI): one row per person, 96 columns of 15 minutes, and three values under each interval, the hexagon location, the motive, and the expansion factor.
+
+The hexagon of a trip departure is carried backward until the previous interval, and the arrival hexagon is carried forward until the next departure. Intervals where a person is inside the network rather than at a place are marked as transit. The frame therefore reconstructs where each respondent was at every quarter hour, which is the trace the entropy is computed on.
+
+### Entropy
+
+For each hexagon and each interval, the weighted Shannon entropy of the composition is
+
+```{=html}
+<p style="text-align: center; font-size: 1.35rem; margin: 1.2rem 0;">H = &minus;<span style="font-size: 1.6rem;">&Sigma;</span><sub>i</sub> <i>p<sub>i</sub></i> log<sub>2</sub> <i>p<sub>i</sub></i></p>
+```
+
+where <i>p<sub>i</sub></i> is the expansion-weighted share of category <i>i</i> among all persons present. Entropy is zero when a single category fills a hexagon and rises toward log<sub>2</sub> <i>n</i> as the categories even out, so it is a measure of local evenness rather than of spatial separation.
+
+The economic measure uses the four analysis classes collapsed from the survey's six BCCE codes: A, B1/B2, C1/C2, and D/E. The activity measure uses the eleven trip motive codes, with Residency included.
+
+### Local spatial association
+
+Clusters were tested with Local Indicators of Spatial Association on the hexagon set, using queen contiguity and 999 conditional permutations. Each unit is classified as High-High, Low-Low, High-Low, Low-High or non-significant at p < 0.05, and mapped to three daily peaks: morning (06:00–08:00), lunchtime (12:00–14:00) and evening (17:00–19:00).
+
+## 1. Where density and data sit
+
+![Expansion-weighted person presence per hexagon. Only about half of the 19,797 urbanised hexagons carry any respondent at all.](img/presence-density.jpg){width=100%}
+
+The sample is not uniform across the region. This map is the denominator of the whole analysis: it shows how many hexagons carry observations at all, and therefore how much of the visual pattern in the later maps comes from respondents and how much from empty hexagons.
+
+## 2. When each group does what
+
+![Expansion-weighted share of each motive across the 96 intervals, computed separately for the four economic groups. Work motives peak in the morning and mid-afternoon, shopping and the evening motives fill the middle and the night, and the four groups share a common rhythm with different heights.](img/motive-frequency-by-group.jpg){width=100%}
+
+Read as a clock: rows are the survey's 11 motive codes and columns are the 15-minute intervals, so a hot band means that group spends its weighted minutes on that activity at that hour. The panel is the argument for doing this analysis at 15 minutes rather than at a daily total, because a daily average would flatten the midday band that dominates every group.
+
+## 3. Economic entropy by hexagon
+
+![Expansion-weighted economic group entropy over the whole day. Bright hexagons hold an even mix of the four classes and dark hexagons are dominated by one; the centre of the region reads as the brightest area.](img/economic-entropy.jpg){width=100%}
+
+The whole-day aggregation compares a unit with itself, not with the region. A high value here says the hexagon's composition is even among the classes that pass through it, not that it matches the metropolitan composition, which is the distinction discussed under limits.
+
+## 4. Clusters of activity diversity, lunchtime
+
+![LISA clusters of trip motive entropy at 12:00–14:00, urbanised hexagons at p < 0.05. Red is a High-High cluster of diverse hexagons, blue a Low-Low cluster of homogeneous ones, and black is not significant.](img/lisa-motive-lunchtime.jpg){width=100%}
+
+A High-High cluster means a diverse hexagon whose neighbours are also diverse, which is what a region-wide cluster of mixed activity looks like. The Low-Low clusters in the outer ring are read with the density map in mind: part of that ring carries no observations, so its homogeneity is partly a property of the sample.
+
+## 5. Clusters of economic diversity, lunchtime
+
+![LISA clusters of economic group entropy at 12:00–14:00, urbanised hexagons at p < 0.05. The central High-High cluster and the peripheral Low-Low clusters occupy the same broad shape as their motive counterpart.](img/lisa-economic-lunchtime.jpg){width=100%}
+
+The two LISA maps share a gradient, so the overlap of the two high-high clusters is expected from the geography alone, without any interaction between the economic and the functional measures. Separating the two needs a null model, which this version does not yet have.
+
+## 6. Where each group concentrates
+
+![Hexagons above the 75th percentile of that group's density, one colour per group. The High (A) group concentrates in a central area, while the middle and low groups are scattered across the core and the inner corridors.](img/group-concentration.jpg){width=100%}
+
+The concentration map is the strongest for the affluent class and the weakest for the low class, whose 75th percentile is met by many more hexagons spread along the radials. This figure currently uses total presence across the day, not residential location, so it shows where a group spends time rather than where it lives.
+
+## 7. The same clusters, three hours
+
+The three peak windows are the same LISA test run three times on the same day. Each figure below cycles through them, so the comparison is one still image rather than three pages.
+
+![The three peak windows of the trip motive LISA test: morning 06:00 to 08:00, lunchtime 12:00 to 14:00, evening 17:00 to 19:00.](img/lisa-motive.gif){width=100%}
+
+What changes between the frames is not the geography but the significance classes: on the same 22,283 mapped units, the High-High share goes from 6.3% at the morning peak to 9.4% at lunchtime and back to 6.5% in the evening, while the Low-High class (a homogeneous hexagon next to a diverse one) falls from 21.9% to 5.9% and climbs back to 33.6%.
+
+![The same three windows for the economic group entropy, with the same shape: the central High-High block holds through all three hours, and the Low-Low ring is thinnest at the morning peak.](img/lisa-economic.gif){width=100%}
+
+For the economic measure the High-High share moves less (7.2%, 8.8%, 8.2%) and the Low-Low ring grows slightly over the day (2.6%, 3.2%, 3.8%). Both sets of counts are computed on the hexagon set that still carries the 2,486 duplicated rows noted under limits, so they are shares of mapped rows and not of distinct hexagons.
+
+## 8. The same map, one group at a time
+
+The maps above pool all four classes into one entropy figure. These two cycle through the classes on their own, which is what the per-group question needs: the same statistic, seen for each class separately.
+
+![Economic entropy inside each class's residential strongholds, cycling from High (A) through High (B1/B2), Lower middle (C1/C2) and Low (D/E). Hexagons outside the stronghold of a given class are black.](img/strongholds-by-group.gif){width=100%}
+
+The stronghold of each class changes the base of the map: the A frame sits in the centre-west, the low class in the peripheral ring. The entropy is only drawn where that class has a residential stronghold, so the black area is where the class does not form one. Each frame carries its own palette on the same 0 to 2 bit scale, so the colour is read against that frame's own bar rather than across frames.
+
+![Figure 4.6 of the dissertation, one group at a time: the weighted share of each motive across the 96 intervals, cycling for the same four classes.](img/motive-by-group.gif){width=100%}
+
+Cycling the same heatmap by group leaves the shared rhythm visible and the differences clear: work service and trade dominate the middle of the day for every class, and the height of the work band differs more than its timing. This is the per-group version of section 2.
+
+## Status and known limits
+
+This is a working version. The maps are exploratory and labelled as such; this page draws no conclusion about segregation, mixing or the time of day, treating every pattern above as something to look at rather than as a result.
+
+The limits the next version has to close, all documented in a gap analysis kept alongside the code:
+
+- Hexagons with no respondents are stored as zero entropy rather than as missing, which is where part of the dark periphery comes from. A support count and a missing-data mask are needed.
+- Entropy is reported in bits and never normalised against its ceiling, so a 4-class economic measure and an 11-motive activity measure are not directly comparable.
+- LISA uses a 0.05 cutoff with no multiple-comparison control over about 20,000 units, and the weights are built on a hexagon set that has 2,486 duplicated rows across MapBiomas borders.
+- The concentration measure is defined on total presence across all motives and not on residence time, so it does not yet isolate residences.
+- Entropy has no metropolitan baseline term, so it measures local evenness, not segregation against the region's composition. Reardon and O'Sullivan's information index and a residential baseline on the same grid are the next step.
+- There is no uncertainty: expansion factors are treated as exact and no interval, bootstrap or test accompanies the maps.
+
+## Downloads
+
+- [Dissertation (PDF)](https://github.com/afsunnym/ucl-mres-thesis/blob/main/Final%20Dissertation/AfsunMehmani_MRes_dissertation.pdf){.btn .btn-sm .btn-primary}
+- [Journal article version (PDF)](https://github.com/afsunnym/ucl-mres-thesis/blob/main/Final%20Dissertation/AfsunMehmani_MRes_journalarticle.pdf){.btn .btn-sm .btn-outline-primary}
+- [Code repository and data](https://github.com/afsunnym/ucl-mres-thesis){.btn .btn-sm .btn-outline-primary}

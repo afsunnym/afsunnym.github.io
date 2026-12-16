@@ -1,0 +1,41 @@
+---
+title: "Azikh Village"
+description: "Spatial strategy and design proposal for tourism-led regeneration of Azikh village and cave."
+categories: [Urban Design]
+date: "2024-06-01"
+---
+
+| | |
+|---|---|
+| Location | Fuzuli, Azerbaijan |
+| Year | 2024 |
+| Practice | State Tourism Agency of the Republic of Azerbaijan |
+| Role | Spatial planner / designer, Department of Cultural Heritage and Regional Tourism |
+| Team | Elgun Javadov, Elmir Qadirov, Jamila Quliyeva, Nazila Aliyeva |
+
+## Overview
+
+Within the State Tourism Agency I worked on revitalising the cultural identity of small towns with tourism potential — site analysis, stakeholder engagement and the integration of local heritage into contemporary urban design.
+
+For Azikh village and the Azikh cave along the Victory Road corridor, that meant a strategic tourism development concept: parking and arrival, wayfinding boards, stairs and platforms, public bathrooms and sitting zones, landscaping and street works, restoration of historic buildings, pedestrian crossings and a design proposal for the central building and a typical street.
+
+The work produced masterplans and design guidelines aimed at strengthening the sense of place, improving the visitor experience and supporting sustainable local growth. Documentation is limited by the project's confidentiality.
+
+## Drawings
+
+Information boards, level and zoning studies, street and pedestrian proposals: pages 40–43 of the portfolio.
+
+```{=html}
+<div class="flipbook" data-flipbook>
+  <div class="flipbook-spread active">
+    <img src="img/page-40.jpg" alt="Portfolio page 40" loading="lazy">
+    <img src="img/page-41.jpg" alt="Portfolio page 41" loading="lazy">
+  </div>
+  <div class="flipbook-spread">
+    <img src="img/page-42.jpg" alt="Portfolio page 42" loading="lazy">
+    <img src="img/page-43.jpg" alt="Portfolio page 43" loading="lazy">
+  </div>
+</div>
+```
+
+[Open portfolio PDF, page 40](../../../assets/arch-portfolio-2026.pdf#page=40){.btn .btn-outline-primary}

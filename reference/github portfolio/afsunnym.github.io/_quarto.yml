@@ -1,0 +1,33 @@
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "Afsun Mehmani"
+  site-url: https://afsunnym.github.io/
+  description: "Urban Spatial Science, agent-based modelling and urban design."
+  navbar:
+    left:
+      - href: index.qmd
+        text: About
+      - href: projects.qmd
+        text: Projects
+    right:
+      - icon: github
+        href: https://github.com/afsunnym
+        aria-label: GitHub
+  page-footer:
+    left: "Afsun Mehmani"
+    right:
+      - text: "afsun.mehmani@gmail.com"
+        href: mailto:afsun.mehmani@gmail.com
+      - text: "LinkedIn"
+        href: https://www.linkedin.com/in/afsunmehmani/
+
+format:
+  html:
+    theme:
+      light: cosmo
+    toc: true
+    include-in-header: include-in-header.html
+    link-external-newwindow: true

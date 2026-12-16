@@ -1,0 +1,26 @@
+---
+title: "Afsun Mehmani"
+subtitle: "Urban Spatial Science · Agent-Based Modelling · Urban Design"
+---
+
+::: {.hero}
+I'm Afsun, an architect and urban designer currently completing an **MRes in Urban Spatial Science** at The Bartlett Centre for Advanced Spatial Analysis (UCL), where I work on smart cities, agent-based modelling and data-driven spatial analysis.
+
+Before UCL I practised architecture and spatial planning in Baku, Rotterdam and Milan — redesigning public space and small settlements at the State Tourism Agency of Azerbaijan, and contributing to competition-scale redevelopment work with studios including OMA and X-Architects. I hold an MSc in Sustainable Architecture and Landscape Design from Politecnico di Milano.
+
+My work sits where urban design meets computation: simulating mobility, analysing spatial patterns, and turning the results into decisions that planners can actually use.
+:::
+
+[Download CV](assets/CV.pdf){.btn .btn-primary .btn-lg}
+[Download Portfolio](assets/arch-portfolio-2026.pdf){.btn .btn-primary .btn-lg}
+[Explore projects](projects.qmd){.btn .btn-outline-primary .btn-lg}
+
+## What I do
+
+- **Agent-based modelling** — NetLogo simulations of time-constrained urban mobility and accessibility.
+- **Spatial analysis** — QGIS, R and Python for geographic data, statistics and visualisation.
+- **Urban & landscape design** — public-space regeneration, masterplanning and design development.
+
+## Toolbox
+
+`Python` `R` `NetLogo` `SQL` `QGIS` `PostGIS` `AutoCAD` `Rhino` `Revit` `SketchUp` `Adobe CC`

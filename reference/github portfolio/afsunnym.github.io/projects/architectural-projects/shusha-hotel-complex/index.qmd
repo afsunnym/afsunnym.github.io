@@ -1,0 +1,54 @@
+---
+title: "Shusha Hotel Complex"
+description: "Competition-winning concept and detailed design for a hotel complex in Shusha."
+categories: [Architecture]
+date: "2021-06-01"
+---
+
+| | |
+|---|---|
+| Location | Shusha, Azerbaijan |
+| Year | 2021 |
+| Practice | Foglie D'alloro |
+| Role | Lead architect — concept and architectural design development |
+| Outcome | Competition winner; operating since 2023 |
+| Team | Nigar Ibrahimzade |
+
+## Overview
+
+Shusha is among the most culturally, historically and architecturally significant cities in Azerbaijan, damaged extensively during the occupation years and now covered by a new masterplan and development plan.
+
+Our concept proposal won the competition and the complex has been operating since 2023. I led the Concept Design and Architectural Design Development stages.
+
+The scheme reads local building culture directly: oak for balconies on the main courtyard and the north and south facades, following the traditional timber balconies; local stone bas-reliefs on the main entrance, with the compositions to be composed by invited artists and sculptors; and local stone cladding for window frames and the arches of the main and spa facades. Three courtyards — main inner, spa and restaurant — organise the programme, and the surrounding urban tissue was studied through mobility, access and circulation analysis.
+
+## Drawings
+
+Material studies, courtyard typologies, mobility and urban-tissue analysis, plans, sections and preliminary-design sheets: pages 14–23 of the portfolio.
+
+```{=html}
+<div class="flipbook" data-flipbook>
+  <div class="flipbook-spread active">
+    <img src="img/page-14.jpg" alt="Portfolio page 14" loading="lazy">
+    <img src="img/page-15.jpg" alt="Portfolio page 15" loading="lazy">
+  </div>
+  <div class="flipbook-spread">
+    <img src="img/page-16.jpg" alt="Portfolio page 16" loading="lazy">
+    <img src="img/page-17.jpg" alt="Portfolio page 17" loading="lazy">
+  </div>
+  <div class="flipbook-spread">
+    <img src="img/page-18.jpg" alt="Portfolio page 18" loading="lazy">
+    <img src="img/page-19.jpg" alt="Portfolio page 19" loading="lazy">
+  </div>
+  <div class="flipbook-spread">
+    <img src="img/page-20.jpg" alt="Portfolio page 20" loading="lazy">
+    <img src="img/page-21.jpg" alt="Portfolio page 21" loading="lazy">
+  </div>
+  <div class="flipbook-spread">
+    <img src="img/page-22.jpg" alt="Portfolio page 22" loading="lazy">
+    <img src="img/page-23.jpg" alt="Portfolio page 23" loading="lazy">
+  </div>
+</div>
+```
+
+[Open portfolio PDF, page 14](../../../assets/arch-portfolio-2026.pdf#page=14){.btn .btn-outline-primary}

@@ -1,0 +1,45 @@
+---
+title: "UPON Music Center"
+description: "Island site concept for a music centre on a flooded plain, Piacenza."
+categories: [Architecture]
+date: "2017-06-01"
+---
+
+| | |
+|---|---|
+| Location | Piacenza, Italy |
+| Year | 2017 |
+| Context | Design studio, Politecnico di Milano |
+| Tutor | Arriola Madorell Andreu |
+| Team | Letizia Mozzi, Dongqi Zhao |
+
+## Overview
+
+The site is an island, and its defining characteristics — isolation, floating, nature — set the concept. The building is an elevated cube with a transparent ground and third floor, lifted above a plain whose water level floods every few years.
+
+At urban scale the volume is broken by voids that preserve the existing vegetation, with squares and pavilions interleaving human activity and planting without interrupting natural processes. Topography, water level and noise from nearby infrastructure further fix the building's position; slow mobility arrives on foot and by bike over the existing bridge, which delivers visitors straight to the first pavilion.
+
+Each pavilion handles light differently, producing a sequence of varying degrees of enclosure — square inside pavilion, square enveloped by pavilion, pavilion beside pavilion — and so a diversity of atmospheres in the public space.
+
+## Drawings
+
+Masterplan, floor plans, elevations, sections, facade and interior views: pages 4–9 of the portfolio.
+
+```{=html}
+<div class="flipbook" data-flipbook>
+  <div class="flipbook-spread active">
+    <img src="img/page-04.jpg" alt="Portfolio page 4" loading="lazy">
+    <img src="img/page-05.jpg" alt="Portfolio page 5" loading="lazy">
+  </div>
+  <div class="flipbook-spread">
+    <img src="img/page-06.jpg" alt="Portfolio page 6" loading="lazy">
+    <img src="img/page-07.jpg" alt="Portfolio page 7" loading="lazy">
+  </div>
+  <div class="flipbook-spread">
+    <img src="img/page-08.jpg" alt="Portfolio page 8" loading="lazy">
+    <img src="img/page-09.jpg" alt="Portfolio page 9" loading="lazy">
+  </div>
+</div>
+```
+
+[Open portfolio PDF, page 4](../../../assets/arch-portfolio-2026.pdf#page=4){.btn .btn-outline-primary}

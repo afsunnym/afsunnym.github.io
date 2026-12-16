@@ -1,0 +1,13 @@
+---
+title: "Projects"
+listing:
+  contents: projects/**/*.qmd
+  type: grid
+  sort: "title"
+  image-height: 260px
+  categories: true
+  sort-ui: true
+  filter-ui: true
+---
+
+Academic and personal work, from agent-based simulation to urban design. Filter by category or sort by title.

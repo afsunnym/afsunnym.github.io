@@ -1,0 +1,39 @@
+---
+title: "Ministry of Taxes — Podium Fit-out"
+description: "Detailed fit-out drawings for the first four floors of a new management building, Baku."
+categories: [Architecture]
+date: "2020-12-01"
+---
+
+| | |
+|---|---|
+| Location | Baku, Azerbaijan |
+| Year | 2020 |
+| Practice | Studio-PA |
+| Role | Detailed design & shop drawings |
+| Team | Abbas Pashmineh |
+
+## Overview
+
+Studio-PA delivered the fit-out package for the first four floors of the new management building of the Ministry of Taxes — lobby, public and VIP entrances, multi-purpose room and the floors above.
+
+I prepared construction and shop drawings, specifications and supporting detailed-design information, and reviewed material submittals and shop drawings coming back from subcontractors.
+
+## Drawings
+
+Glazing and joinery details, wall and ceiling schedules, sections through the podium floors and the associated coordination sheets: pages 10–13 of the portfolio.
+
+```{=html}
+<div class="flipbook" data-flipbook>
+  <div class="flipbook-spread active">
+    <img src="img/page-10.jpg" alt="Portfolio page 10" loading="lazy">
+    <img src="img/page-11.jpg" alt="Portfolio page 11" loading="lazy">
+  </div>
+  <div class="flipbook-spread">
+    <img src="img/page-12.jpg" alt="Portfolio page 12" loading="lazy">
+    <img src="img/page-13.jpg" alt="Portfolio page 13" loading="lazy">
+  </div>
+</div>
+```
+
+[Open portfolio PDF, page 10](../../../assets/arch-portfolio-2026.pdf#page=10){.btn .btn-outline-primary}
