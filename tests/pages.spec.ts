@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { isHttpError } from '@sveltejs/kit';
 import { createServer } from 'vite';
+import { spreadsOf } from '../src/lib/spreads';
 
 const projectSlugs = [
 	'upon-music-center',
@@ -24,10 +25,8 @@ type ProjectCase = {
 	slug: string;
 	title: string;
 	pdfPage: number | null;
-	design: number;
-	technical: number;
-	designPages: number[];
-	technicalPages: number[];
+	book: number[][];
+	technical: number[];
 	facts: string[];
 	figures: number;
 	links: number;
@@ -38,10 +37,11 @@ const projectCases: ProjectCase[] = [
 		slug: 'upon-music-center',
 		title: 'UPON Music Center',
 		pdfPage: 4,
-		design: 3,
-		technical: 2,
-		designPages: [5, 6, 7],
-		technicalPages: [8, 9],
+		book: [
+			[6, 7],
+			[8, 9]
+		],
+		technical: [8, 9],
 		facts: ['Location', 'Year', 'Context', 'Tutor', 'Team'],
 		figures: 0,
 		links: 0
@@ -50,10 +50,8 @@ const projectCases: ProjectCase[] = [
 		slug: 'ministry-of-taxes',
 		title: 'Ministry of Taxes — Podium Fit-out',
 		pdfPage: 10,
-		design: 1,
-		technical: 2,
-		designPages: [11],
-		technicalPages: [12, 13],
+		book: [[12, 13]],
+		technical: [12, 13],
 		facts: ['Location', 'Year', 'Practice / context', 'Role', 'Team'],
 		figures: 0,
 		links: 0
@@ -62,10 +60,13 @@ const projectCases: ProjectCase[] = [
 		slug: 'shusha-hotel-complex',
 		title: 'Shusha Hotel Complex',
 		pdfPage: 14,
-		design: 5,
-		technical: 4,
-		designPages: [14, 15, 17, 18, 19],
-		technicalPages: [20, 21, 22, 23],
+		book: [
+			[14, 15],
+			[18, 19],
+			[20, 21],
+			[22, 23]
+		],
+		technical: [20, 21, 22, 23],
 		facts: ['Location', 'Year', 'Practice / context', 'Role', 'Outcome', 'Team'],
 		figures: 0,
 		links: 0
@@ -74,10 +75,13 @@ const projectCases: ProjectCase[] = [
 		slug: 'zagulba-resort',
 		title: 'Zagulba Resort',
 		pdfPage: 24,
-		design: 8,
-		technical: 1,
-		designPages: [25, 26, 28, 29, 30, 31, 32, 33],
-		technicalPages: [27],
+		book: [
+			[26, 27],
+			[28, 29],
+			[30, 31],
+			[32, 33]
+		],
+		technical: [27],
 		facts: ['Location', 'Year', 'Practice / context', 'Role', 'Outcome', 'Team'],
 		figures: 0,
 		links: 0
@@ -86,10 +90,8 @@ const projectCases: ProjectCase[] = [
 		slug: 'amirjan-settlement',
 		title: 'Regeneration of Amirjan Settlement',
 		pdfPage: 34,
-		design: 2,
-		technical: 1,
-		designPages: [35, 37],
-		technicalPages: [36],
+		book: [[36, 37]],
+		technical: [36],
 		facts: ['Location', 'Year', 'Practice / context', 'Outcome'],
 		figures: 0,
 		links: 0
@@ -98,10 +100,8 @@ const projectCases: ProjectCase[] = [
 		slug: 'diriyah-gate-ii',
 		title: 'Diriyah Gate II',
 		pdfPage: 38,
-		design: 1,
-		technical: 0,
-		designPages: [39],
-		technicalPages: [],
+		book: [],
+		technical: [],
 		facts: ['Location', 'Year', 'Practice / context', 'Role', 'Team'],
 		figures: 0,
 		links: 0
@@ -110,10 +110,8 @@ const projectCases: ProjectCase[] = [
 		slug: 'azikh-village',
 		title: 'Azikh Village',
 		pdfPage: 40,
-		design: 3,
-		technical: 0,
-		designPages: [41, 42, 43],
-		technicalPages: [],
+		book: [[42, 43]],
+		technical: [],
 		facts: ['Location', 'Year', 'Practice / context', 'Role', 'Team'],
 		figures: 0,
 		links: 0
@@ -122,10 +120,8 @@ const projectCases: ProjectCase[] = [
 		slug: '15-min-city',
 		title: 'Sustainable Mobility in a 15-Minute City',
 		pdfPage: null,
-		design: 0,
-		technical: 0,
-		designPages: [],
-		technicalPages: [],
+		book: [],
+		technical: [],
 		facts: ['Year'],
 		figures: 0,
 		links: 0
@@ -134,10 +130,8 @@ const projectCases: ProjectCase[] = [
 		slug: 'spma-social-mixing',
 		title: 'Social Mixing in São Paulo: Entropy of Economic and Functional Diversity',
 		pdfPage: null,
-		design: 0,
-		technical: 0,
-		designPages: [],
-		technicalPages: [],
+		book: [],
+		technical: [],
 		facts: ['Location', 'Year', 'Practice / context'],
 		figures: 10,
 		links: 3
@@ -257,59 +251,59 @@ for (const expected of projectCases) {
 			await expect(portfolioLink).toHaveCount(1);
 			await expect(portfolioLink).toHaveText(`Portfolio PDF, page ${expected.pdfPage}`);
 
-			const designSection = page.locator('main section').filter({
-				has: page.getByRole('heading', { name: 'Design', exact: true })
+			const spreads = expected.book;
+			const bookSection = page.locator('main section').filter({
+				has: page.getByRole('heading', { name: 'Portfolio pages', exact: true })
 			});
-			const technicalSection = page.locator('main section').filter({
-				has: page.getByRole('heading', { name: 'Technical drawings', exact: true })
-			});
-			await expect(designSection).toHaveCount(1);
-			await expect(technicalSection).toHaveCount(1);
-			await expect(
-				designSection.getByText(`${expected.design} sheets`, { exact: true })
-			).toBeVisible();
-			await expect(designSection.locator('figure')).toHaveCount(expected.design);
-			await expect(
-				technicalSection.getByText(`${expected.technical} sheets`, { exact: true })
-			).toBeVisible();
-			await expect(technicalSection.locator('figure')).toHaveCount(expected.technical);
-
-			await expect(designSection.locator('figcaption')).toHaveCount(expected.designPages.length);
-			for (const [index, page] of expected.designPages.entries()) {
-				await expect(designSection.locator('figcaption').nth(index)).toHaveText(
-					new RegExp(`^Page ${page} — `)
-				);
-			}
-			await expect(technicalSection.locator('figcaption')).toHaveCount(
-				expected.technicalPages.length
-			);
-			for (const [index, page] of expected.technicalPages.entries()) {
-				await expect(technicalSection.locator('figcaption').nth(index)).toHaveText(
-					new RegExp(`^Page ${page} — `)
-				);
-			}
-
-			if (expected.technical === 0) {
-				await expect(
-					technicalSection.getByText(
-						'No technical drawings in the portfolio PDF for this project.',
-						{ exact: true }
-					)
-				).toBeVisible();
+			if (spreads.length === 0) {
+				await expect(bookSection).toHaveCount(0);
 			} else {
+				await expect(bookSection).toHaveCount(1);
 				await expect(
-					technicalSection.getByText(
-						'No technical drawings in the portfolio PDF for this project.',
-						{ exact: true }
-					)
-				).toHaveCount(0);
+					bookSection.getByText(`${spreads.flat().length} pages`, { exact: true })
+				).toBeVisible();
+
+				const previousSpread = bookSection.getByRole('button', { name: 'Previous spread' });
+				const nextSpread = bookSection.getByRole('button', { name: 'Next spread' });
+				await expect(previousSpread).toBeDisabled();
+				for (const [spreadIndex, spread] of spreads.entries()) {
+					await expect(bookSection.locator('figure')).toHaveCount(spread.length);
+					for (const [cell, pageNumber] of spread.entries()) {
+						const section = expected.technical.includes(pageNumber)
+							? 'Technical drawings'
+							: 'Design';
+						await expect(bookSection.locator('figcaption').nth(cell)).toHaveText(
+							new RegExp(`^${section} · page ${pageNumber} — `)
+						);
+						const image = bookSection.locator('figure img').nth(cell);
+						await expect(image).toHaveAttribute('src', new RegExp(`page-0*${pageNumber}\\.jpg$`));
+						await expect(image).toHaveJSProperty('complete', true);
+						expect(
+							await image.evaluate((node) => (node as HTMLImageElement).naturalWidth)
+						).toBeGreaterThan(0);
+					}
+					await expect(
+						bookSection.getByText(`${spreadIndex + 1} / ${spreads.length}`, { exact: true })
+					).toBeVisible();
+					if (spreadIndex === spreads.length - 1) {
+						await expect(nextSpread).toBeDisabled();
+					} else {
+						await nextSpread.click();
+					}
+				}
+				if (spreads.length > 1) {
+					await previousSpread.click();
+					await expect(
+						bookSection.getByText(`${spreads.length - 1} / ${spreads.length}`, { exact: true })
+					).toBeVisible();
+					await expect(nextSpread).toBeEnabled();
+				}
 			}
 		} else {
 			await expect(page.locator('a[href*="afsun-mehmani-portfolio.pdf"]')).toHaveCount(0);
-			await expect(page.getByRole('heading', { name: 'Design', exact: true })).toHaveCount(0);
-			await expect(
-				page.getByRole('heading', { name: 'Technical drawings', exact: true })
-			).toHaveCount(0);
+			await expect(page.getByRole('heading', { name: 'Portfolio pages', exact: true })).toHaveCount(
+				0
+			);
 		}
 
 		if (expected.slug === '15-min-city') {
@@ -409,6 +403,119 @@ test('work slug route load returns known projects and throws 404 for an unknown 
 			status: 404,
 			body: { status: 404, message: 'Project not found' }
 		});
+	} finally {
+		await server.close();
+	}
+});
+
+test('spread pairing follows the printed portfolio: even left, odd right, gaps kept', () => {
+	expect(spreadsOf([{ page: 5 }, { page: 6 }])).toEqual([[{ page: 5 }], [{ page: 6 }]]);
+	expect(spreadsOf([{ page: 4 }, { page: 5 }])).toEqual([[{ page: 4 }, { page: 5 }]]);
+	expect(spreadsOf([{ page: 6 }, { page: 7 }, { page: 9 }])).toEqual([
+		[{ page: 6 }, { page: 7 }],
+		[{ page: 9 }]
+	]);
+	expect(spreadsOf([{ page: 4 }, { page: 6 }, { page: 7 }])).toEqual([
+		[{ page: 4 }],
+		[{ page: 6 }, { page: 7 }]
+	]);
+});
+
+test('project page reader turns with the arrow keys and stops at both ends', async ({ page }) => {
+	await page.goto('/work/shusha-hotel-complex');
+	const book = page.locator('main section').filter({
+		has: page.getByRole('heading', { name: 'Portfolio pages', exact: true })
+	});
+	await book.scrollIntoViewIfNeeded();
+	await expect(book.getByText('1 / 4', { exact: true })).toBeVisible();
+
+	await page.keyboard.press('ArrowLeft');
+	await expect(book.getByText('1 / 4', { exact: true })).toBeVisible();
+
+	await page.keyboard.press('ArrowRight');
+	await expect(book.getByText('2 / 4', { exact: true })).toBeVisible();
+
+	await page.keyboard.press('a');
+	await expect(book.getByText('2 / 4', { exact: true })).toBeVisible();
+
+	await page.keyboard.press('ArrowRight');
+	await page.keyboard.press('ArrowRight');
+	await expect(book.getByText('4 / 4', { exact: true })).toBeVisible();
+	await page.keyboard.press('ArrowRight');
+	await expect(book.getByText('4 / 4', { exact: true })).toBeVisible();
+
+	await page.keyboard.press('ArrowLeft');
+	await expect(book.getByText('3 / 4', { exact: true })).toBeVisible();
+
+	await page.evaluate(() => window.scrollTo(0, 0));
+	await page.keyboard.press('ArrowRight');
+	await book.scrollIntoViewIfNeeded();
+	await expect(book.getByText('3 / 4', { exact: true })).toBeVisible();
+});
+
+test('project page reader shows one page per turn on a phone and a spread wider up', async ({
+	page
+}) => {
+	await page.setViewportSize({ width: 390, height: 900 });
+	await page.goto('/work/shusha-hotel-complex');
+	const book = page.locator('main section').filter({
+		has: page.getByRole('heading', { name: 'Portfolio pages', exact: true })
+	});
+	await expect(book.getByText('1 / 8', { exact: true })).toBeVisible();
+	await expect(book.locator('figure')).toHaveCount(1);
+	await expect(book.locator('figcaption')).toHaveText(/^Design · page 14 — /);
+
+	await book.getByRole('button', { name: 'Next spread' }).click();
+	await expect(book.getByText('2 / 8', { exact: true })).toBeVisible();
+	await expect(book.locator('figcaption')).toHaveText(/^Design · page 15 — /);
+
+	await page.setViewportSize({ width: 900, height: 900 });
+	await expect(book.getByText('1 / 4', { exact: true })).toBeVisible();
+	await expect(book.locator('figure')).toHaveCount(2);
+	await expect(book.locator('figcaption').first()).toHaveText(/^Design · page 14 — /);
+});
+
+test('a project with a single spread shows both pages and both boundaries disabled', async ({
+	page
+}) => {
+	await page.goto('/work/ministry-of-taxes');
+	const book = page.locator('main section').filter({
+		has: page.getByRole('heading', { name: 'Portfolio pages', exact: true })
+	});
+	await expect(book.getByText('1 / 1', { exact: true })).toBeVisible();
+	await expect(book.locator('figure')).toHaveCount(2);
+	await expect(book.getByRole('button', { name: 'Previous spread' })).toBeDisabled();
+	await expect(book.getByRole('button', { name: 'Next spread' })).toBeDisabled();
+});
+
+test('an unpaired page fills the spread on its own', async ({ page }) => {
+	const server = await createServer({
+		logLevel: 'silent',
+		server: { middlewareMode: true }
+	});
+	try {
+		const reader = await server.ssrLoadModule('/src/lib/components/SpreadBook.svelte');
+		const { render } = await server.ssrLoadModule('svelte/server');
+		const { body } = render(reader.default, {
+			props: {
+				sheets: [
+					{
+						src: '/projects/shusha-hotel-complex/page-09.jpg',
+						alt: 'Lone page',
+						page: 9,
+						section: 'Design'
+					}
+				]
+			}
+		});
+		await page.setContent(`<main>${body}</main>`);
+		const book = page.locator('main');
+		await expect(book.locator('figure')).toHaveCount(1);
+		await expect(book.locator('figcaption')).toHaveText('Design · page 9 — Lone page');
+		await expect(book.getByText('1 / 1')).toBeVisible();
+		await expect(book.getByRole('button', { name: 'Previous spread' })).toBeDisabled();
+		await expect(book.getByRole('button', { name: 'Next spread' })).toBeDisabled();
+		await expect(book.locator('div.grid')).not.toHaveClass(/sm:grid-cols-2/);
 	} finally {
 		await server.close();
 	}

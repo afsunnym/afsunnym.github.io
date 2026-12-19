@@ -9,7 +9,7 @@ export const contactDetails = {
 		href: `mailto:${email}`
 	},
 	location: {
-		label: 'Cambridge, UK',
+		label: 'London / Cambridge, UK',
 		href: null
 	},
 	linkedin: {

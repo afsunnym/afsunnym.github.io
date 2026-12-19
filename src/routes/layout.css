@@ -2,30 +2,45 @@
 
 @theme {
 	--font-sans: 'League Spartan Variable', ui-sans-serif, system-ui, sans-serif;
+	--color-page: #f0eeea;
+	--color-ink-900: #2b2622;
+	--color-ink-800: #322c27;
+	--color-ink-700: #3c352f;
+	--color-ink-600: #4a433c;
+	--color-ink-500: #5b534b;
+	--color-ink-400: #776e65;
+	--color-ink-300: #a49b92;
+	--color-line: #d9d3cb;
+	--color-line-soft: #e6e1d9;
+	--color-chip: #e8e3db;
+	--shadow-nav: 0 1px 2px color-mix(in srgb, var(--color-ink-900) 4%, transparent);
+	--shadow-panel: 0 12px 40px color-mix(in srgb, var(--color-ink-900) 8%, transparent);
+	--shadow-float: 0 12px 40px color-mix(in srgb, var(--color-ink-900) 12%, transparent);
+	--color-chip-soft: #efebe4;
 }
 
 @utility card {
-	@apply rounded-md border border-[#c9d6d3] bg-white/70 backdrop-blur;
+	@apply rounded-md border border-line bg-white/70 backdrop-blur;
 }
 
 @utility outline-button {
-	@apply rounded-sm border border-[#1d4737] px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#0f322c] transition-colors hover:bg-[#1d4737] hover:text-white;
+	@apply rounded-sm border border-ink-700 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-ink-900 transition-colors hover:bg-ink-700 hover:text-white;
 }
 
 @utility page-title {
-	@apply text-5xl font-semibold leading-[1.05] tracking-[-0.02em] text-[#0f322c] sm:text-6xl;
+	@apply text-5xl font-semibold leading-[1.05] tracking-[-0.02em] text-ink-900 sm:text-6xl;
 }
 
 @utility text-link {
-	@apply text-xs font-semibold uppercase tracking-[0.24em] text-[#1d4737] transition-colors hover:text-[#4b7f6c];
+	@apply text-xs font-semibold uppercase tracking-[0.24em] text-ink-700 transition-colors hover:text-ink-500;
 }
 
 @utility panel-title {
-	@apply text-xs font-semibold uppercase tracking-[0.28em] text-[#33645c];
+	@apply text-xs font-semibold uppercase tracking-[0.28em] text-ink-600;
 }
 
 @utility panel-divider {
-	@apply h-px w-full bg-[#dfe6e1];
+	@apply h-px w-full bg-line-soft;
 }
 
 @utility meta-label {

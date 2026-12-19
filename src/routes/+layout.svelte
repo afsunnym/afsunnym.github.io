@@ -13,7 +13,7 @@
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-<div class="min-h-screen bg-[#f3f5f1] font-sans text-[#16382d] antialiased">
+<div class="min-h-screen bg-page font-sans text-ink-800 antialiased">
 	<SiteNav />
 	{@render children()}
 	<SiteFooter />

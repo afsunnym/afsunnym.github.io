@@ -85,7 +85,6 @@ const projectSpecs: ProjectSpec[] = [
 			'Island-site concept for a music centre on a flood-prone plain in Piacenza: an elevated transparent cube broken by voids that preserve existing vegetation, with pavilions, squares and slow-mobility access via the existing bridge. Studio project at Politecnico di Milano (2017).',
 		cover: upon,
 		design: [
-			sheet(5, 'Bridge and river render'),
 			sheet(
 				6,
 				'Masterplan, conceptual, vegetation, water-level, texture and morphology studies with site section and elevations'
@@ -117,7 +116,7 @@ const projectSpecs: ProjectSpec[] = [
 		overview:
 			'Fit-out package for the first four floors of the new Ministry of Taxes management building in Baku — lobby, public and VIP entrances, multi-purpose room and upper floors. Role: construction and shop drawings, specifications and detailed-design information, and review of subcontractor submittals and shop drawings.',
 		cover: ministry,
-		design: [sheet(11, 'Section-perspective cutaway render of the podium floors')],
+		design: [],
 		technical: [
 			sheet(12, 'Lobby internal elevation and dimensioned auditorium plan with material callouts'),
 			sheet(13, 'Three dimensioned meeting-room internal elevations with material callouts')
@@ -142,7 +141,6 @@ const projectSpecs: ProjectSpec[] = [
 		design: [
 			sheet(14, 'Oak and stone material study, traditional balcony references and facade renders'),
 			sheet(15, 'Three courtyard renders: main inner, spa and restaurant'),
-			sheet(17, 'Full-bleed facade render'),
 			sheet(18, 'Mobility and urban-tissue analysis diagrams with caravanserai concept diagram'),
 			sheet(19, 'Shusha stone and bas-relief study, main facade and entrance massing diagram')
 		],
@@ -170,7 +168,6 @@ const projectSpecs: ProjectSpec[] = [
 			'Competition-winning resort masterplan on the ~92.7 ha site of the former Soviet-era Zagulba sanatorium in Absheron. Proposes hotel, premium and mid-segment villas, townhouses, guesthouses, cafés and sports/leisure uses, with adaptive reuse of the sanatorium mosaics, organised through functional zoning, circulation and walking-time analysis; role covered individual 3D models, the overall SketchUp site model, render visualisations and post-production.',
 		cover: zagulba,
 		design: [
-			sheet(25, 'Aerial masterplan render'),
 			sheet(26, 'Location, existing-situation and visual-access analysis maps'),
 			sheet(28, 'Circulation analysis and birdview render of the proposed layout'),
 			sheet(29, 'Former sanatorium photographs, mosaic restoration study and coffee-house render'),
@@ -199,7 +196,6 @@ const projectSpecs: ProjectSpec[] = [
 			"Third-place competition entry for the regeneration of Amirjan, one of Absheron's oldest settlements: missing sidewalks, damaged roads, chaotic utility lines, disconnected heritage buildings and the neglected Bulbula lake addressed with economical, ecological, aesthetic and architectural measures. Covers a settlement masterplan and landmark inventory, square and event diagrams, a circulation map and public-realm renderings.",
 		cover: amirjan,
 		design: [
-			sheet(35, 'Public-realm render with heritage buildings and cafe pavilion'),
 			sheet(
 				37,
 				'Event diagrams for five squares, circulation map, axonometric vignettes and perspective collage'
@@ -231,7 +227,7 @@ const projectSpecs: ProjectSpec[] = [
 		overview:
 			'Phase two of the Diriyah Gate urban development, a collaborative study with international studios aiming at a cohesive architectural identity and design codes that preserve the UNESCO World Heritage setting of Diriyah. Role: urban research, analysis of the local architectural vernacular and synthesis of design principles across materiality, spatial organisation and public-realm design; visual material is limited by confidentiality.',
 		cover: diriyah,
-		design: [sheet(39, 'Colonnade render at sunset')],
+		design: [],
 		technical: []
 	},
 	{
@@ -252,7 +248,6 @@ const projectSpecs: ProjectSpec[] = [
 			'Tourism-led urban regeneration strategy for Azikh village and Azikh cave along the Victory Road corridor in Fuzuli: parking and arrival, wayfinding boards, stairs and platforms, public bathrooms and sitting zones, landscaping, street works, heritage restoration, pedestrian crossings, and proposals for the central building and a typical street. Visual documentation is limited by confidentiality.',
 		cover: azikh,
 		design: [
-			sheet(41, 'Render of information pavilion and cafe square'),
 			sheet(
 				42,
 				'Aerial site and zoning plan, material palette and labelled arrival and roundabout axonometrics'

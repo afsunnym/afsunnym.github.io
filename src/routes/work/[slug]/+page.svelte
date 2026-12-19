@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Arrow from '#lib/components/Arrow.svelte';
 	import SectionHeading from '#lib/components/SectionHeading.svelte';
+	import SpreadBook from '#lib/components/SpreadBook.svelte';
 	import TitleRule from '#lib/components/TitleRule.svelte';
 	import { profile } from '#lib/data/profile-fields.js';
 	import { portfolioPdf } from '#lib/paths.js';
@@ -22,24 +23,16 @@
 			{ label: 'Team', value: project.team.join(', ') }
 		].filter((fact): fact is { label: string; value: string } => Boolean(fact.value))
 	);
-	const gallerySections = $derived([
-		{
-			heading: 'Design',
-			sheets: project.design,
-			empty: 'No design sheets in the portfolio PDF for this project.'
-		},
-		{
-			heading: 'Technical drawings',
-			sheets: project.technical,
-			empty: 'No technical drawings in the portfolio PDF for this project.'
-		}
+	const bookSheets = $derived([
+		...project.design.map((sheet) => ({ ...sheet, section: 'Design' })),
+		...project.technical.map((sheet) => ({ ...sheet, section: 'Technical drawings' }))
 	]);
 </script>
 
 {#snippet backLink()}
 	<a
 		href="/work"
-		class="meta-label inline-flex items-center gap-2 text-[#5f7d76] transition-colors hover:text-[#1d4737]"
+		class="meta-label inline-flex items-center gap-2 text-ink-400 transition-colors hover:text-ink-700"
 	>
 		<Arrow direction="left" />
 		All projects
@@ -55,28 +48,6 @@
 	</a>
 {/snippet}
 
-{#snippet figureCard(src: string, alt: string, caption: string, width?: number, height?: number)}
-	<figure>
-		<a
-			href={src}
-			target="_blank"
-			rel="noopener"
-			class="block overflow-hidden rounded-sm border border-[#c9d6d3] bg-white"
-		>
-			<img
-				{src}
-				{alt}
-				{width}
-				{height}
-				loading="lazy"
-				decoding="async"
-				class={`${width !== undefined && height !== undefined ? 'h-auto ' : ''}w-full`}
-			/>
-		</a>
-		<figcaption class="mt-2 text-xs leading-snug text-[#5f7d76]">{caption}</figcaption>
-	</figure>
-{/snippet}
-
 <svelte:head>
 	<title>{project.title} — {profile.name}</title>
 	<meta name="description" content={project.description} />
@@ -89,27 +60,27 @@
 
 	<section class="mt-5 grid gap-8 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:items-start">
 		<div>
-			<p class="text-xs font-semibold uppercase tracking-[0.28em] text-[#3b6a62]">
+			<p class="panel-title">
 				{project.categories.join(' · ')}
 			</p>
 			<div class="mt-4">
 				<TitleRule>
 					<h1
-						class="text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-[#0f322c] sm:text-5xl"
+						class="text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-ink-900 sm:text-5xl"
 					>
 						{project.title}
 					</h1>
 				</TitleRule>
 			</div>
-			<p class="mt-4 max-w-xl text-base leading-[1.6] text-[#3f5f5b]">{project.description}</p>
+			<p class="mt-4 max-w-xl text-base leading-[1.6] text-ink-500">{project.description}</p>
 
 			<dl class="mt-6 grid gap-x-8 gap-y-3 sm:grid-cols-2">
 				{#each facts as fact}
 					<div>
-						<dt class="meta-label text-[#5f7f77]">
+						<dt class="meta-label text-ink-400">
 							{fact.label}
 						</dt>
-						<dd class="mt-1 text-sm leading-snug text-[#1d4737]">{fact.value}</dd>
+						<dd class="mt-1 text-sm leading-snug text-ink-700">{fact.value}</dd>
 					</div>
 				{/each}
 			</dl>
@@ -132,43 +103,27 @@
 			alt={`${project.title} cover image`}
 			fetchpriority="high"
 			sizes="(min-width: 1400px) 660px, (min-width: 1024px) 45vw, 100vw"
-			class="w-full rounded-md border border-[#c9d6d3] object-cover"
+			class="w-full rounded-md border border-line object-cover"
 		/>
 	</section>
 
-	<p class="mt-8 max-w-3xl text-[15px] leading-[1.65] text-[#3f5f5b] sm:px-6">
+	<p class="mt-8 max-w-3xl text-[15px] leading-[1.65] text-ink-500 sm:px-6">
 		{project.overview}
 	</p>
 
-	{#if project.pdfPage}
-		{#each gallerySections as section}
-			<section class="mt-12">
-				<SectionHeading title={section.heading} meta={`${section.sheets.length} sheets`} />
-				{#if section.sheets.length}
-					<div class="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-						{#each section.sheets as sheet}
-							{@render figureCard(
-								sheet.src,
-								sheet.alt,
-								`Page ${sheet.page} — ${sheet.alt}`,
-								1191,
-								1684
-							)}
-						{/each}
-					</div>
-				{:else}
-					<p class="mt-4 text-[13px] text-[#5f7d76] sm:px-6">
-						{section.empty}
-					</p>
-				{/if}
-			</section>
-		{/each}
+	{#if bookSheets.length}
+		<section class="mt-12">
+			<SectionHeading title="Portfolio pages" meta={`${bookSheets.length} pages`} />
+			<div class="mt-5">
+				<SpreadBook sheets={bookSheets} />
+			</div>
+		</section>
 	{/if}
 
 	{#if project.model}
 		<section class="mt-12">
 			<SectionHeading title="Run the model" meta="NetLogo Web export" />
-			<div class="mt-5 overflow-hidden rounded-md border border-[#c9d6d3] bg-white">
+			<div class="mt-5 overflow-hidden rounded-md border border-line bg-white">
 				<iframe
 					src={project.model.src}
 					title={project.model.title}
@@ -177,13 +132,13 @@
 					class="w-full"
 				></iframe>
 			</div>
-			<p class="mt-3 text-[13px] text-[#5f7d76]">
+			<p class="mt-3 text-[13px] text-ink-400">
 				Press Setup, then Go. If the model does not load in your browser,
 				<a
 					href={project.model.src}
 					target="_blank"
 					rel="noopener"
-					class="text-[#1d4737] underline underline-offset-2"
+					class="text-ink-700 underline underline-offset-2"
 				>
 					open it in a new tab
 				</a>.
@@ -196,7 +151,17 @@
 			<SectionHeading title="Figures" meta={`${project.figures.length} figures`} />
 			<div class="mt-5 grid gap-6 sm:grid-cols-2">
 				{#each project.figures as fig}
-					{@render figureCard(fig.src, fig.alt, fig.alt)}
+					<figure>
+						<a
+							href={fig.src}
+							target="_blank"
+							rel="noopener"
+							class="block overflow-hidden rounded-sm border border-line bg-white"
+						>
+							<img src={fig.src} alt={fig.alt} loading="lazy" decoding="async" class="w-full" />
+						</a>
+						<figcaption class="mt-2 text-xs leading-snug text-ink-400">{fig.alt}</figcaption>
+					</figure>
 				{/each}
 			</div>
 		</section>

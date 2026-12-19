@@ -21,8 +21,8 @@
 	];
 	const services = [
 		{
-			title: 'Agent-based modelling',
-			text: 'NetLogo simulations of time-constrained urban mobility and accessibility.'
+			title: 'Architectural design',
+			text: 'Concept design, design development and detailed drawings for buildings.'
 		},
 		{
 			title: 'Spatial analysis',
@@ -50,8 +50,8 @@
 				</h1>
 			</TitleRule>
 		</div>
-		<p class="mt-2 text-2xl text-[#3b6a62]">{profile.role}</p>
-		<div class="mt-6 max-w-2xl space-y-4 text-base leading-[1.65] text-[#3f5f5b]">
+		<p class="mt-2 text-2xl text-ink-600">{profile.role}</p>
+		<div class="mt-6 max-w-2xl space-y-4 text-base leading-[1.65] text-ink-500">
 			{#each profile.bio as paragraph}
 				<p>{paragraph}</p>
 			{/each}
@@ -67,10 +67,10 @@
 		<dl class="mt-5 space-y-4 text-sm">
 			{#each glanceRows as row}
 				<div>
-					<dt class="meta-label text-[#5f7f77]">
+					<dt class="meta-label text-ink-400">
 						{row.label}
 					</dt>
-					<dd class={`mt-1 text-[#1d4737] ${row.valueClass ?? ''}`.trim()}>
+					<dd class={`mt-1 text-ink-700 ${row.valueClass ?? ''}`.trim()}>
 						{row.value}
 					</dd>
 				</div>
@@ -91,17 +91,17 @@
 		<div class="mt-6 grid gap-5 sm:grid-cols-3">
 			{#each services as service}
 				<div>
-					<h2 class="text-sm font-semibold text-[#0f322c]">{service.title}</h2>
-					<p class="mt-1.5 text-sm leading-[1.55] text-[#3f5f5b]">{service.text}</p>
+					<h2 class="text-sm font-semibold text-ink-900">{service.title}</h2>
+					<p class="mt-1.5 text-sm leading-[1.55] text-ink-500">{service.text}</p>
 				</div>
 			{/each}
 		</div>
 		<div class="mt-6 panel-divider"></div>
-		<p class="meta-label mt-5 text-[#5f7d76]">Toolbox</p>
+		<p class="meta-label mt-5 text-ink-400">Toolbox</p>
 		<div class="mt-3 flex flex-wrap gap-2">
 			{#each aboutTools as tool}
 				<span
-					class="rounded-sm bg-[#e4edea] px-2.5 py-1 text-[11px] font-medium leading-none text-[#1d4737]"
+					class="rounded-sm bg-chip px-2.5 py-1 text-[11px] font-medium leading-none text-ink-700"
 				>
 					{tool}
 				</span>

@@ -32,7 +32,7 @@
 	<title>Work — {profile.name}</title>
 	<meta
 		name="description"
-		content={`Selected projects by ${profile.name}: architecture, urban design and spatial data science, with design sheets and technical drawings.`}
+		content={`Selected projects by ${profile.name}: architecture, urban design and spatial data science, with portfolio pages read as facing spreads.`}
 	/>
 </svelte:head>
 
@@ -42,15 +42,16 @@
 		<div class="mt-5">
 			<TitleRule>
 				<h1
-					class="text-4xl font-semibold leading-[1.08] tracking-[-0.02em] text-[#0f322c] sm:text-6xl"
+					class="text-4xl font-semibold leading-[1.08] tracking-[-0.02em] text-ink-900 sm:text-6xl"
 				>
 					Projects
 				</h1>
 			</TitleRule>
 		</div>
-		<p class="mt-5 max-w-2xl text-base leading-[1.6] text-[#3f5f5b]">
-			Academic and personal work, from agent-based simulation to urban design. Each project
-			separates its design sheets from its technical drawings.
+		<p class="mt-5 max-w-2xl text-base leading-[1.6] text-ink-500">
+			Academic and personal work, from agent-based simulation to urban design. Projects that appear
+			in the printed portfolio turn through its pages two at a time on a wide screen, or one at a
+			time on a phone.
 		</p>
 	</div>
 </section>
@@ -59,14 +60,14 @@
 	{#each groups as group}
 		<section class="mt-4 pb-12">
 			<SectionHeading title={group.name} meta={`${group.items.length} projects`} />
-			<p class="mt-3 max-w-2xl text-[13px] text-[#5f7d76] sm:px-6">{group.description}</p>
+			<p class="mt-3 max-w-2xl text-[13px] text-ink-400 sm:px-6">{group.description}</p>
 			<div class="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
 				{#each group.items as project}
 					<a
 						href={`/work/${project.slug}`}
-						class="card group flex flex-col overflow-hidden transition-shadow hover:shadow-[0_12px_40px_rgba(22,56,45,0.08)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1d4737]"
+						class="card group flex flex-col overflow-hidden transition-shadow hover:shadow-panel focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-700"
 					>
-						<div class="relative h-52 overflow-hidden border-b border-[#c9d6d3]">
+						<div class="relative h-52 overflow-hidden border-b border-line">
 							<enhanced:img
 								src={project.cover}
 								alt={`${project.title} cover image`}
@@ -76,22 +77,22 @@
 							/>
 						</div>
 						<div class="flex flex-1 flex-col p-6">
-							<p class="meta-label flex flex-wrap items-center gap-2 text-[#5f7d76]">
+							<p class="meta-label flex flex-wrap items-center gap-2 text-ink-400">
 								<span>{project.year}</span>
 								<span aria-hidden="true">·</span>
 								<span>{project.categories.slice(0, 2).join(' / ')}</span>
 							</p>
 							<h3
-								class="mt-3 text-lg font-semibold tracking-tight text-[#0f322c] group-hover:text-[#33645c]"
+								class="mt-3 text-lg font-semibold tracking-tight text-ink-900 group-hover:text-ink-600"
 							>
 								{project.title}
 							</h3>
 							{#if project.location}
-								<p class="mt-1 text-[13px] text-[#3b6a62]">{project.location}</p>
+								<p class="mt-1 text-[13px] text-ink-600">{project.location}</p>
 							{/if}
-							<p class="mt-3 text-sm leading-[1.55] text-[#3f5f5b]">{project.description}</p>
+							<p class="mt-3 text-sm leading-[1.55] text-ink-500">{project.description}</p>
 							<div
-								class="mt-auto flex items-center justify-between gap-4 pt-5 text-xs text-[#5f7d76]"
+								class="mt-auto flex items-center justify-between gap-4 pt-5 text-xs text-ink-400"
 							>
 								<span>
 									{#if project.pdfPage}
@@ -103,7 +104,7 @@
 									{/if}
 								</span>
 								<span
-									class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#1d4737]"
+									class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-ink-700"
 								>
 									View
 									<Arrow />

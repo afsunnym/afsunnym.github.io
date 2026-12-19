@@ -158,9 +158,7 @@
 		alt=""
 		class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-60"
 	/>
-	<div
-		class="absolute inset-0 bg-gradient-to-b from-[#f3f5f1]/70 via-[#f3f5f1]/60 to-[#f3f5f1]"
-	></div>
+	<div class="absolute inset-0 bg-gradient-to-b from-page/70 via-page/60 to-page"></div>
 	<div
 		class="relative mx-auto grid max-w-[1400px] items-center gap-10 px-4 py-10 sm:px-12 lg:grid-cols-[1.1fr_1fr] lg:py-12"
 	>
@@ -171,19 +169,19 @@
 					<h1 class="page-title">{profile.name}</h1>
 				</TitleRule>
 			</div>
-			<p class="mt-2 text-2xl text-[#3b6a62]">{profile.role}</p>
-			<p class="mt-4 max-w-md text-base leading-[1.6] text-[#3f5f5b]">{profile.cvSummary}</p>
+			<p class="mt-2 text-2xl text-ink-600">{profile.role}</p>
+			<p class="mt-4 max-w-md text-base leading-[1.6] text-ink-500">{profile.cvSummary}</p>
 			<DocumentLinks />
 		</div>
 
 		<ul
-			class="space-y-3.5 text-sm text-[#1d4737] lg:justify-self-end lg:border-l lg:border-[#c9d6d3] lg:pl-10"
+			class="space-y-3.5 text-sm text-ink-700 lg:justify-self-end lg:border-l lg:border-line lg:pl-10"
 		>
 			{#each contacts as contact}
 				<li class="flex items-center gap-3">
-					<Icon name={contact.icon} class="h-4 w-4 shrink-0 text-[#3b6a62]" />
+					<Icon name={contact.icon} class="h-4 w-4 shrink-0 text-ink-600" />
 					{#if contact.href}
-						<a href={contact.href} class="transition-colors hover:text-[#4b7f6c]">
+						<a href={contact.href} class="transition-colors hover:text-ink-500">
 							{contact.label}
 						</a>
 					{:else}
@@ -204,17 +202,17 @@
 			<div class="mt-5 flex flex-wrap gap-2">
 				{#each skills as skill}
 					<span
-						class="rounded-sm bg-[#e4edea] px-3 py-1.5 text-xs font-medium leading-none text-[#1d4737]"
+						class="rounded-sm bg-chip px-3 py-1.5 text-xs font-medium leading-none text-ink-700"
 					>
 						{skill}
 					</span>
 				{/each}
 			</div>
-			<p class="meta-label mt-6 text-[#5f7d76]">Tools</p>
+			<p class="meta-label mt-6 text-ink-400">Tools</p>
 			<div class="mt-3 flex flex-wrap gap-2">
 				{#each tools as tool}
 					<span
-						class="rounded-sm bg-[#eef2ee] px-2.5 py-1 text-[11px] font-medium leading-none text-[#1d4737]"
+						class="rounded-sm bg-chip-soft px-2.5 py-1 text-[11px] font-medium leading-none text-ink-700"
 					>
 						{tool}
 					</span>
@@ -227,9 +225,9 @@
 			<div class="mt-5 space-y-4">
 				{#each education as entry}
 					<div>
-						<p class="text-sm font-semibold text-[#0f322c]">{entry.degree}</p>
-						<p class="mt-0.5 text-[13px] leading-snug text-[#3f5f5b]">{entry.school}</p>
-						<p class="mt-0.5 text-xs text-[#5f7d76]">{entry.place} | {entry.years}</p>
+						<p class="text-sm font-semibold text-ink-900">{entry.degree}</p>
+						<p class="mt-0.5 text-[13px] leading-snug text-ink-500">{entry.school}</p>
+						<p class="mt-0.5 text-xs text-ink-400">{entry.place} | {entry.years}</p>
 					</div>
 				{/each}
 			</div>
@@ -240,8 +238,8 @@
 			<div class="mt-5 space-y-2.5 text-sm">
 				{#each languages as language}
 					<div class="flex items-baseline justify-between gap-3">
-						<span class="text-[#1d4737]">{language.name}</span>
-						<span class="text-[#5f7d76]">{language.level}</span>
+						<span class="text-ink-700">{language.name}</span>
+						<span class="text-ink-400">{language.level}</span>
 					</div>
 				{/each}
 			</div>
@@ -254,15 +252,15 @@
 		<div class="mt-6 space-y-8">
 			{#each experience as job}
 				<div class="grid gap-4 sm:grid-cols-[140px_1fr]">
-					<p class="text-[13px] text-[#5f7d76]">{job.period}</p>
+					<p class="text-[13px] text-ink-400">{job.period}</p>
 					<div>
-						<h2 class="text-base font-semibold text-[#0f322c]">{job.role}</h2>
-						<p class="mt-1 text-[13px] text-[#3b6a62]">
-							{job.org} <span class="mx-1 text-[#9fb3a9]">|</span><span class="text-[#5f7d76]">
+						<h2 class="text-base font-semibold text-ink-900">{job.role}</h2>
+						<p class="mt-1 text-[13px] text-ink-600">
+							{job.org} <span class="mx-1 text-ink-300">|</span><span class="text-ink-400">
 								{job.place}
 							</span>
 						</p>
-						<ul class="mt-3 list-disc space-y-1.5 pl-5 text-[13px] leading-[1.55] text-[#3f5f5b]">
+						<ul class="mt-3 list-disc space-y-1.5 pl-5 text-[13px] leading-[1.55] text-ink-500">
 							{#each job.bullets as bullet}
 								<li>{bullet}</li>
 							{/each}
@@ -282,17 +280,17 @@
 					<enhanced:img
 						src={project.cover}
 						alt={card.alt}
-						class="h-24 w-full rounded-md border border-[#c9d6d3] object-cover"
+						class="h-24 w-full rounded-md border border-line object-cover"
 					/>
 					<h3
-						class="mt-3 text-sm font-semibold text-[#0f322c] transition-colors group-hover:text-[#4b7f6c]"
+						class="mt-3 text-sm font-semibold text-ink-900 transition-colors group-hover:text-ink-500"
 					>
 						{project.title}
 					</h3>
-					<p class="mt-1 text-xs text-[#5f7d76]">
+					<p class="mt-1 text-xs text-ink-400">
 						{project.location} | {project.year}
 					</p>
-					<p class="mt-1.5 text-xs leading-snug text-[#3f5f5b]">
+					<p class="mt-1.5 text-xs leading-snug text-ink-500">
 						{card.blurb ?? project.description}
 					</p>
 				</a>

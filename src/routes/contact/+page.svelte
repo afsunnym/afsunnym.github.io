@@ -30,7 +30,7 @@
 				<h1 class="page-title">Get in touch</h1>
 			</TitleRule>
 		</div>
-		<p class="mt-5 max-w-2xl text-base leading-[1.6] text-[#3f5f5b]">
+		<p class="mt-5 max-w-2xl text-base leading-[1.6] text-ink-500">
 			For research, design and collaboration enquiries, email is best.
 		</p>
 	</div>
@@ -44,12 +44,12 @@
 		<dl class="mt-6 grid gap-5 sm:grid-cols-2">
 			{#each contacts as contact}
 				<div>
-					<dt class="meta-label text-[#5f7f77]">
+					<dt class="meta-label text-ink-400">
 						{contact.heading}
 					</dt>
-					<dd class="mt-1 text-[15px] text-[#1d4737]">
+					<dd class="mt-1 text-[15px] text-ink-700">
 						{#if contact.href}
-							<a href={contact.href} class="transition-colors hover:text-[#4b7f6c]">
+							<a href={contact.href} class="transition-colors hover:text-ink-500">
 								{contact.label}
 							</a>
 						{:else}

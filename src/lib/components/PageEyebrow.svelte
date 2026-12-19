@@ -2,7 +2,7 @@
 	let { label, icon = 'star' }: { label: string; icon?: 'star' | 'mail' } = $props();
 </script>
 
-<p class="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.28em] text-[#3b6a62]">
+<p class="panel-title flex items-center gap-2">
 	<svg
 		viewBox="0 0 24 24"
 		class="h-4 w-4"
