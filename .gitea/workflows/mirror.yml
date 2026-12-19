@@ -1,0 +1,37 @@
+name: mirror
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: mirror
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  mirror:
+    runs-on: native
+    timeout-minutes: 30
+    steps:
+      - name: checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: push main to github
+        env:
+          PAGES_TOKEN: ${{ secrets.PAGES_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${PAGES_TOKEN:-}" ]; then
+            echo "PAGES_TOKEN secret is missing" >&2
+            exit 1
+          fi
+          home=$(mktemp -d)
+          printf 'machine github.com login x-access-token password %s\n' "$PAGES_TOKEN" >"$home/.netrc"
+          chmod 600 "$home/.netrc"
+          HOME="$home" git push --force "https://github.com/afsunnym/afsunnym.github.io.git" HEAD:refs/heads/main
