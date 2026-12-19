@@ -27,13 +27,13 @@ Glazing and joinery details, wall and ceiling schedules, sections through the po
 <div class="flipbook" data-flipbook>
   <div class="flipbook-spread active">
     <img src="img/page-10.jpg" alt="Portfolio page 10" loading="lazy">
-    <img src="img/page-11.jpg" alt="Portfolio page 11" loading="lazy">
+    <img src="../../../../../../static/projects/ministry-of-taxes/page-11.jpg" alt="Portfolio page 11" loading="lazy">
   </div>
   <div class="flipbook-spread">
-    <img src="img/page-12.jpg" alt="Portfolio page 12" loading="lazy">
-    <img src="img/page-13.jpg" alt="Portfolio page 13" loading="lazy">
+    <img src="../../../../../../static/projects/ministry-of-taxes/page-12.jpg" alt="Portfolio page 12" loading="lazy">
+    <img src="../../../../../../static/projects/ministry-of-taxes/page-13.jpg" alt="Portfolio page 13" loading="lazy">
   </div>
 </div>
 ```
 
-[Open portfolio PDF, page 10](../../../assets/arch-portfolio-2026.pdf#page=10){.btn .btn-outline-primary}
+[Open portfolio PDF, page 10](../../../../../../static/afsun-mehmani-portfolio.pdf#page=10){.btn .btn-outline-primary}

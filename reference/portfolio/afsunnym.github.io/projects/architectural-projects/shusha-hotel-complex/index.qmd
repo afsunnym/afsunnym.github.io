@@ -29,26 +29,26 @@ Material studies, courtyard typologies, mobility and urban-tissue analysis, plan
 ```{=html}
 <div class="flipbook" data-flipbook>
   <div class="flipbook-spread active">
-    <img src="img/page-14.jpg" alt="Portfolio page 14" loading="lazy">
-    <img src="img/page-15.jpg" alt="Portfolio page 15" loading="lazy">
+    <img src="../../../../../../static/projects/shusha-hotel-complex/page-14.jpg" alt="Portfolio page 14" loading="lazy">
+    <img src="../../../../../../static/projects/shusha-hotel-complex/page-15.jpg" alt="Portfolio page 15" loading="lazy">
   </div>
   <div class="flipbook-spread">
     <img src="img/page-16.jpg" alt="Portfolio page 16" loading="lazy">
-    <img src="img/page-17.jpg" alt="Portfolio page 17" loading="lazy">
+    <img src="../../../../../../static/projects/shusha-hotel-complex/page-17.jpg" alt="Portfolio page 17" loading="lazy">
   </div>
   <div class="flipbook-spread">
-    <img src="img/page-18.jpg" alt="Portfolio page 18" loading="lazy">
-    <img src="img/page-19.jpg" alt="Portfolio page 19" loading="lazy">
+    <img src="../../../../../../static/projects/shusha-hotel-complex/page-18.jpg" alt="Portfolio page 18" loading="lazy">
+    <img src="../../../../../../static/projects/shusha-hotel-complex/page-19.jpg" alt="Portfolio page 19" loading="lazy">
   </div>
   <div class="flipbook-spread">
-    <img src="img/page-20.jpg" alt="Portfolio page 20" loading="lazy">
-    <img src="img/page-21.jpg" alt="Portfolio page 21" loading="lazy">
+    <img src="../../../../../../static/projects/shusha-hotel-complex/page-20.jpg" alt="Portfolio page 20" loading="lazy">
+    <img src="../../../../../../static/projects/shusha-hotel-complex/page-21.jpg" alt="Portfolio page 21" loading="lazy">
   </div>
   <div class="flipbook-spread">
-    <img src="img/page-22.jpg" alt="Portfolio page 22" loading="lazy">
-    <img src="img/page-23.jpg" alt="Portfolio page 23" loading="lazy">
+    <img src="../../../../../../static/projects/shusha-hotel-complex/page-22.jpg" alt="Portfolio page 22" loading="lazy">
+    <img src="../../../../../../static/projects/shusha-hotel-complex/page-23.jpg" alt="Portfolio page 23" loading="lazy">
   </div>
 </div>
 ```
 
-[Open portfolio PDF, page 14](../../../assets/arch-portfolio-2026.pdf#page=14){.btn .btn-outline-primary}
+[Open portfolio PDF, page 14](../../../../../../static/afsun-mehmani-portfolio.pdf#page=14){.btn .btn-outline-primary}

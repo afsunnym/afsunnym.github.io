@@ -30,25 +30,25 @@ Location and site analysis, zoning, masterplan, circulation, typology studies an
 <div class="flipbook" data-flipbook>
   <div class="flipbook-spread active">
     <img src="img/page-24.jpg" alt="Portfolio page 24" loading="lazy">
-    <img src="img/page-25.jpg" alt="Portfolio page 25" loading="lazy">
+    <img src="../../../../../../static/projects/zagulba-resort/page-25.jpg" alt="Portfolio page 25" loading="lazy">
   </div>
   <div class="flipbook-spread">
-    <img src="img/page-26.jpg" alt="Portfolio page 26" loading="lazy">
-    <img src="img/page-27.jpg" alt="Portfolio page 27" loading="lazy">
+    <img src="../../../../../../static/projects/zagulba-resort/page-26.jpg" alt="Portfolio page 26" loading="lazy">
+    <img src="../../../../../../static/projects/zagulba-resort/page-27.jpg" alt="Portfolio page 27" loading="lazy">
   </div>
   <div class="flipbook-spread">
-    <img src="img/page-28.jpg" alt="Portfolio page 28" loading="lazy">
-    <img src="img/page-29.jpg" alt="Portfolio page 29" loading="lazy">
+    <img src="../../../../../../static/projects/zagulba-resort/page-28.jpg" alt="Portfolio page 28" loading="lazy">
+    <img src="../../../../../../static/projects/zagulba-resort/page-29.jpg" alt="Portfolio page 29" loading="lazy">
   </div>
   <div class="flipbook-spread">
-    <img src="img/page-30.jpg" alt="Portfolio page 30" loading="lazy">
-    <img src="img/page-31.jpg" alt="Portfolio page 31" loading="lazy">
+    <img src="../../../../../../static/projects/zagulba-resort/page-30.jpg" alt="Portfolio page 30" loading="lazy">
+    <img src="../../../../../../static/projects/zagulba-resort/page-31.jpg" alt="Portfolio page 31" loading="lazy">
   </div>
   <div class="flipbook-spread">
-    <img src="img/page-32.jpg" alt="Portfolio page 32" loading="lazy">
-    <img src="img/page-33.jpg" alt="Portfolio page 33" loading="lazy">
+    <img src="../../../../../../static/projects/zagulba-resort/page-32.jpg" alt="Portfolio page 32" loading="lazy">
+    <img src="../../../../../../static/projects/zagulba-resort/page-33.jpg" alt="Portfolio page 33" loading="lazy">
   </div>
 </div>
 ```
 
-[Open portfolio PDF, page 24](../../../assets/arch-portfolio-2026.pdf#page=24){.btn .btn-outline-primary}
+[Open portfolio PDF, page 24](../../../../../../static/afsun-mehmani-portfolio.pdf#page=24){.btn .btn-outline-primary}

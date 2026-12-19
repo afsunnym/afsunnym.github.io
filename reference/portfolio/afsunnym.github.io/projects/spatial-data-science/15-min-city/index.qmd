@@ -18,10 +18,10 @@ The model follows the **ODD protocol** (Grimm et al.), documented in the downloa
 Interactive NetLogo Web export — press **Setup**, then **Go**, and adjust homes, amenities and the trip deadline from the interface panel.
 
 <div class="model-frame">
-<iframe src="model.html" title="15-minute city NetLogo model" height="760" style="width:100%; border:1px solid #dee2e6; border-radius:.25rem;"></iframe>
+<iframe src="../../../../../../static/projects/15-min-city/model.html" title="15-minute city NetLogo model" height="760" style="width:100%; border:1px solid #dee2e6; border-radius:.25rem;"></iframe>
 </div>
 
-If the model does not load in your browser, [open it in a new tab](model.html){.btn .btn-sm .btn-outline-primary}.
+If the model does not load in your browser, [open it in a new tab](../../../../../../static/projects/15-min-city/model.html){.btn .btn-sm .btn-outline-primary}.
 
 ## Method in brief
 
@@ -36,5 +36,5 @@ If the model does not load in your browser, [open it in a new tab](model.html){.
 
 ## Files
 
-- [ODD protocol (PDF)](15-min-city_protocol.pdf){.btn .btn-sm .btn-primary}
-- [Model source — NetLogo HTML export](model.html){.btn .btn-sm .btn-outline-primary}
+- [ODD protocol (PDF)](../../../../../../static/projects/15-min-city/15-min-city_protocol.pdf){.btn .btn-sm .btn-primary}
+- [Model source — NetLogo HTML export](../../../../../../static/projects/15-min-city/model.html){.btn .btn-sm .btn-outline-primary}

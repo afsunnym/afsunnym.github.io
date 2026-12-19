@@ -29,17 +29,17 @@ Masterplan, floor plans, elevations, sections, facade and interior views: pages 
 <div class="flipbook" data-flipbook>
   <div class="flipbook-spread active">
     <img src="img/page-04.jpg" alt="Portfolio page 4" loading="lazy">
-    <img src="img/page-05.jpg" alt="Portfolio page 5" loading="lazy">
+    <img src="../../../../../../static/projects/upon-music-center/page-05.jpg" alt="Portfolio page 5" loading="lazy">
   </div>
   <div class="flipbook-spread">
-    <img src="img/page-06.jpg" alt="Portfolio page 6" loading="lazy">
-    <img src="img/page-07.jpg" alt="Portfolio page 7" loading="lazy">
+    <img src="../../../../../../static/projects/upon-music-center/page-06.jpg" alt="Portfolio page 6" loading="lazy">
+    <img src="../../../../../../static/projects/upon-music-center/page-07.jpg" alt="Portfolio page 7" loading="lazy">
   </div>
   <div class="flipbook-spread">
-    <img src="img/page-08.jpg" alt="Portfolio page 8" loading="lazy">
-    <img src="img/page-09.jpg" alt="Portfolio page 9" loading="lazy">
+    <img src="../../../../../../static/projects/upon-music-center/page-08.jpg" alt="Portfolio page 8" loading="lazy">
+    <img src="../../../../../../static/projects/upon-music-center/page-09.jpg" alt="Portfolio page 9" loading="lazy">
   </div>
 </div>
 ```
 
-[Open portfolio PDF, page 4](../../../assets/arch-portfolio-2026.pdf#page=4){.btn .btn-outline-primary}
+[Open portfolio PDF, page 4](../../../../../../static/afsun-mehmani-portfolio.pdf#page=4){.btn .btn-outline-primary}

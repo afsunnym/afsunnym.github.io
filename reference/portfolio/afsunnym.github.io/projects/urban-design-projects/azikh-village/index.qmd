@@ -29,13 +29,13 @@ Information boards, level and zoning studies, street and pedestrian proposals: p
 <div class="flipbook" data-flipbook>
   <div class="flipbook-spread active">
     <img src="img/page-40.jpg" alt="Portfolio page 40" loading="lazy">
-    <img src="img/page-41.jpg" alt="Portfolio page 41" loading="lazy">
+    <img src="../../../../../../static/projects/azikh-village/page-41.jpg" alt="Portfolio page 41" loading="lazy">
   </div>
   <div class="flipbook-spread">
-    <img src="img/page-42.jpg" alt="Portfolio page 42" loading="lazy">
-    <img src="img/page-43.jpg" alt="Portfolio page 43" loading="lazy">
+    <img src="../../../../../../static/projects/azikh-village/page-42.jpg" alt="Portfolio page 42" loading="lazy">
+    <img src="../../../../../../static/projects/azikh-village/page-43.jpg" alt="Portfolio page 43" loading="lazy">
   </div>
 </div>
 ```
 
-[Open portfolio PDF, page 40](../../../assets/arch-portfolio-2026.pdf#page=40){.btn .btn-outline-primary}
+[Open portfolio PDF, page 40](../../../../../../static/afsun-mehmani-portfolio.pdf#page=40){.btn .btn-outline-primary}

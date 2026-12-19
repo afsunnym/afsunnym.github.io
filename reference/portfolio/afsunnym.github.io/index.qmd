@@ -11,8 +11,8 @@ Before UCL I practised architecture and spatial planning in Baku, Rotterdam and 
 My work sits where urban design meets computation: simulating mobility, analysing spatial patterns, and turning the results into decisions that planners can actually use.
 :::
 
-[Download CV](assets/CV.pdf){.btn .btn-primary .btn-lg}
-[Download Portfolio](assets/arch-portfolio-2026.pdf){.btn .btn-primary .btn-lg}
+[Download CV](../../../static/afsun-mehmani-cv.pdf){.btn .btn-primary .btn-lg}
+[Download Portfolio](../../../static/afsun-mehmani-portfolio.pdf){.btn .btn-primary .btn-lg}
 [Explore projects](projects.qmd){.btn .btn-outline-primary .btn-lg}
 
 ## What I do

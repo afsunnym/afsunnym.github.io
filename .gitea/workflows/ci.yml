@@ -28,6 +28,9 @@ jobs:
       - name: typecheck
         run: devenv shell --quiet 'npm run check'
 
+      - name: unit
+        run: devenv shell --quiet 'npm run test:unit'
+
       - name: build
         run: devenv shell --quiet 'npm run build'
 

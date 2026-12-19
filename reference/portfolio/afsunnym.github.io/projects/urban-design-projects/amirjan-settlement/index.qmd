@@ -28,13 +28,13 @@ Site mapping, landmark inventory, event diagrams and the circulation map: pages 
 <div class="flipbook" data-flipbook>
   <div class="flipbook-spread active">
     <img src="img/page-34.jpg" alt="Portfolio page 34" loading="lazy">
-    <img src="img/page-35.jpg" alt="Portfolio page 35" loading="lazy">
+    <img src="../../../../../../static/projects/amirjan-settlement/page-35.jpg" alt="Portfolio page 35" loading="lazy">
   </div>
   <div class="flipbook-spread">
-    <img src="img/page-36.jpg" alt="Portfolio page 36" loading="lazy">
-    <img src="img/page-37.jpg" alt="Portfolio page 37" loading="lazy">
+    <img src="../../../../../../static/projects/amirjan-settlement/page-36.jpg" alt="Portfolio page 36" loading="lazy">
+    <img src="../../../../../../static/projects/amirjan-settlement/page-37.jpg" alt="Portfolio page 37" loading="lazy">
   </div>
 </div>
 ```
 
-[Open portfolio PDF, page 34](../../../assets/arch-portfolio-2026.pdf#page=34){.btn .btn-outline-primary}
+[Open portfolio PDF, page 34](../../../../../../static/afsun-mehmani-portfolio.pdf#page=34){.btn .btn-outline-primary}

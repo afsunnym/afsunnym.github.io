@@ -1,0 +1,33 @@
+@import 'tailwindcss';
+
+@theme {
+	--font-sans: 'League Spartan Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+@utility card {
+	@apply rounded-md border border-[#c9d6d3] bg-white/70 backdrop-blur;
+}
+
+@utility outline-button {
+	@apply rounded-sm border border-[#1d4737] px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#0f322c] transition-colors hover:bg-[#1d4737] hover:text-white;
+}
+
+@utility page-title {
+	@apply text-5xl font-semibold leading-[1.05] tracking-[-0.02em] text-[#0f322c] sm:text-6xl;
+}
+
+@utility text-link {
+	@apply text-xs font-semibold uppercase tracking-[0.24em] text-[#1d4737] transition-colors hover:text-[#4b7f6c];
+}
+
+@utility panel-title {
+	@apply text-xs font-semibold uppercase tracking-[0.28em] text-[#33645c];
+}
+
+@utility panel-divider {
+	@apply h-px w-full bg-[#dfe6e1];
+}
+
+@utility meta-label {
+	@apply text-[11px] font-semibold uppercase tracking-[0.24em];
+}

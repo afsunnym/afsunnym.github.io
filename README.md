@@ -4,7 +4,7 @@ Portfolio of Afsun Mehmani: a pre-rendered SvelteKit 3 static site styled with T
 
 ## Development
 
-The toolchain (Node 24, Playwright, Chromium) comes from the Nix `devenv` environment:
+The toolchain (Node 24 and the Playwright browsers) comes from the Nix `devenv` environment:
 
 ```sh
 direnv allow
@@ -18,12 +18,16 @@ npm run dev
 npm run format        # write Prettier formatting
 npm run format:check  # verify formatting
 npm run check         # svelte-check type checking
+npm run test:unit     # node:test checks for the browserless report assessment
 npm run build         # build/ static output
-npm run test:responsive   # Playwright overflow/broken-image scan of build/ at 7 widths
-npm run check:responsive  # same scan with Browserless against SITE_URL (default http://localhost:5173)
+npm run test:responsive   # Playwright overflow/broken-image scan of build/ at 7 widths (run npm run build first)
 ```
 
-`npm run check:responsive` talks to the Browserless worker at `BROWSERLESS_URL` (default `https://browser.llm.giugl.io`), which must reach `SITE_URL`; point it at the live site after a deploy.
+`npm run check:responsive` runs the same scan through the Browserless worker, which must be able to reach the site; both URLs are required:
+
+```sh
+SITE_URL=https://afsunmehmani.com BROWSERLESS_URL=https://browser.llm.giugl.io npm run check:responsive
+```
 
 ## Layout
 

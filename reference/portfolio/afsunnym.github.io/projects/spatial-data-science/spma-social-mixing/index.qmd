@@ -57,37 +57,37 @@ Clusters were tested with Local Indicators of Spatial Association on the hexagon
 
 ## 1. Where density and data sit
 
-![Expansion-weighted person presence per hexagon. Only about half of the 19,797 urbanised hexagons carry any respondent at all.](img/presence-density.jpg){width=100%}
+![Expansion-weighted person presence per hexagon. Only about half of the 19,797 urbanised hexagons carry any respondent at all.](../../../../../../static/projects/spma-social-mixing/img/presence-density.jpg){width=100%}
 
 The sample is not uniform across the region. This map is the denominator of the whole analysis: it shows how many hexagons carry observations at all, and therefore how much of the visual pattern in the later maps comes from respondents and how much from empty hexagons.
 
 ## 2. When each group does what
 
-![Expansion-weighted share of each motive across the 96 intervals, computed separately for the four economic groups. Work motives peak in the morning and mid-afternoon, shopping and the evening motives fill the middle and the night, and the four groups share a common rhythm with different heights.](img/motive-frequency-by-group.jpg){width=100%}
+![Expansion-weighted share of each motive across the 96 intervals, computed separately for the four economic groups. Work motives peak in the morning and mid-afternoon, shopping and the evening motives fill the middle and the night, and the four groups share a common rhythm with different heights.](../../../../../../static/projects/spma-social-mixing/img/motive-frequency-by-group.jpg){width=100%}
 
 Read as a clock: rows are the survey's 11 motive codes and columns are the 15-minute intervals, so a hot band means that group spends its weighted minutes on that activity at that hour. The panel is the argument for doing this analysis at 15 minutes rather than at a daily total, because a daily average would flatten the midday band that dominates every group.
 
 ## 3. Economic entropy by hexagon
 
-![Expansion-weighted economic group entropy over the whole day. Bright hexagons hold an even mix of the four classes and dark hexagons are dominated by one; the centre of the region reads as the brightest area.](img/economic-entropy.jpg){width=100%}
+![Expansion-weighted economic group entropy over the whole day. Bright hexagons hold an even mix of the four classes and dark hexagons are dominated by one; the centre of the region reads as the brightest area.](../../../../../../static/projects/spma-social-mixing/img/economic-entropy.jpg){width=100%}
 
 The whole-day aggregation compares a unit with itself, not with the region. A high value here says the hexagon's composition is even among the classes that pass through it, not that it matches the metropolitan composition, which is the distinction discussed under limits.
 
 ## 4. Clusters of activity diversity, lunchtime
 
-![LISA clusters of trip motive entropy at 12:00–14:00, urbanised hexagons at p < 0.05. Red is a High-High cluster of diverse hexagons, blue a Low-Low cluster of homogeneous ones, and black is not significant.](img/lisa-motive-lunchtime.jpg){width=100%}
+![LISA clusters of trip motive entropy at 12:00–14:00, urbanised hexagons at p < 0.05. Red is a High-High cluster of diverse hexagons, blue a Low-Low cluster of homogeneous ones, and black is not significant.](../../../../../../static/projects/spma-social-mixing/img/lisa-motive-lunchtime.jpg){width=100%}
 
 A High-High cluster means a diverse hexagon whose neighbours are also diverse, which is what a region-wide cluster of mixed activity looks like. The Low-Low clusters in the outer ring are read with the density map in mind: part of that ring carries no observations, so its homogeneity is partly a property of the sample.
 
 ## 5. Clusters of economic diversity, lunchtime
 
-![LISA clusters of economic group entropy at 12:00–14:00, urbanised hexagons at p < 0.05. The central High-High cluster and the peripheral Low-Low clusters occupy the same broad shape as their motive counterpart.](img/lisa-economic-lunchtime.jpg){width=100%}
+![LISA clusters of economic group entropy at 12:00–14:00, urbanised hexagons at p < 0.05. The central High-High cluster and the peripheral Low-Low clusters occupy the same broad shape as their motive counterpart.](../../../../../../static/projects/spma-social-mixing/img/lisa-economic-lunchtime.jpg){width=100%}
 
 The two LISA maps share a gradient, so the overlap of the two high-high clusters is expected from the geography alone, without any interaction between the economic and the functional measures. Separating the two needs a null model, which this version does not yet have.
 
 ## 6. Where each group concentrates
 
-![Hexagons above the 75th percentile of that group's density, one colour per group. The High (A) group concentrates in a central area, while the middle and low groups are scattered across the core and the inner corridors.](img/group-concentration.jpg){width=100%}
+![Hexagons above the 75th percentile of that group's density, one colour per group. The High (A) group concentrates in a central area, while the middle and low groups are scattered across the core and the inner corridors.](../../../../../../static/projects/spma-social-mixing/img/group-concentration.jpg){width=100%}
 
 The concentration map is the strongest for the affluent class and the weakest for the low class, whose 75th percentile is met by many more hexagons spread along the radials. This figure currently uses total presence across the day, not residential location, so it shows where a group spends time rather than where it lives.
 
@@ -95,11 +95,11 @@ The concentration map is the strongest for the affluent class and the weakest fo
 
 The three peak windows are the same LISA test run three times on the same day. Each figure below cycles through them, so the comparison is one still image rather than three pages.
 
-![The three peak windows of the trip motive LISA test: morning 06:00 to 08:00, lunchtime 12:00 to 14:00, evening 17:00 to 19:00.](img/lisa-motive.gif){width=100%}
+![The three peak windows of the trip motive LISA test: morning 06:00 to 08:00, lunchtime 12:00 to 14:00, evening 17:00 to 19:00.](../../../../../../static/projects/spma-social-mixing/img/lisa-motive.gif){width=100%}
 
 What changes between the frames is not the geography but the significance classes: on the same 22,283 mapped units, the High-High share goes from 6.3% at the morning peak to 9.4% at lunchtime and back to 6.5% in the evening, while the Low-High class (a homogeneous hexagon next to a diverse one) falls from 21.9% to 5.9% and climbs back to 33.6%.
 
-![The same three windows for the economic group entropy, with the same shape: the central High-High block holds through all three hours, and the Low-Low ring is thinnest at the morning peak.](img/lisa-economic.gif){width=100%}
+![The same three windows for the economic group entropy, with the same shape: the central High-High block holds through all three hours, and the Low-Low ring is thinnest at the morning peak.](../../../../../../static/projects/spma-social-mixing/img/lisa-economic.gif){width=100%}
 
 For the economic measure the High-High share moves less (7.2%, 8.8%, 8.2%) and the Low-Low ring grows slightly over the day (2.6%, 3.2%, 3.8%). Both sets of counts are computed on the hexagon set that still carries the 2,486 duplicated rows noted under limits, so they are shares of mapped rows and not of distinct hexagons.
 
@@ -107,11 +107,11 @@ For the economic measure the High-High share moves less (7.2%, 8.8%, 8.2%) and t
 
 The maps above pool all four classes into one entropy figure. These two cycle through the classes on their own, which is what the per-group question needs: the same statistic, seen for each class separately.
 
-![Economic entropy inside each class's residential strongholds, cycling from High (A) through High (B1/B2), Lower middle (C1/C2) and Low (D/E). Hexagons outside the stronghold of a given class are black.](img/strongholds-by-group.gif){width=100%}
+![Economic entropy inside each class's residential strongholds, cycling from High (A) through High (B1/B2), Lower middle (C1/C2) and Low (D/E). Hexagons outside the stronghold of a given class are black.](../../../../../../static/projects/spma-social-mixing/img/strongholds-by-group.gif){width=100%}
 
 The stronghold of each class changes the base of the map: the A frame sits in the centre-west, the low class in the peripheral ring. The entropy is only drawn where that class has a residential stronghold, so the black area is where the class does not form one. Each frame carries its own palette on the same 0 to 2 bit scale, so the colour is read against that frame's own bar rather than across frames.
 
-![Figure 4.6 of the dissertation, one group at a time: the weighted share of each motive across the 96 intervals, cycling for the same four classes.](img/motive-by-group.gif){width=100%}
+![Figure 4.6 of the dissertation, one group at a time: the weighted share of each motive across the 96 intervals, cycling for the same four classes.](../../../../../../static/projects/spma-social-mixing/img/motive-by-group.gif){width=100%}
 
 Cycling the same heatmap by group leaves the shared rhythm visible and the differences clear: work service and trade dominate the middle of the day for every class, and the height of the work band differs more than its timing. This is the per-group version of section 2.
 
