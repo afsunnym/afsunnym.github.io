@@ -1,0 +1,35 @@
+name: ci
+
+on:
+  pull_request:
+
+concurrency:
+  group: ${{ gitea.workflow }}-${{ gitea.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: gitea.event_name != 'pull_request' || gitea.event.pull_request.head.repo.full_name == gitea.repository
+    runs-on: native
+    timeout-minutes: 30
+    steps:
+      - name: checkout
+        uses: actions/checkout@v5
+
+      - name: install
+        run: devenv shell --quiet 'npm ci'
+
+      - name: format
+        run: devenv shell --quiet 'npm run format:check'
+
+      - name: typecheck
+        run: devenv shell --quiet 'npm run check'
+
+      - name: build
+        run: devenv shell --quiet 'npm run build'
+
+      - name: responsive
+        run: devenv shell --quiet 'npm run test:responsive'
