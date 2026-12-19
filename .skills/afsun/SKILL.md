@@ -43,6 +43,20 @@ hosting or file names, and she should never have to learn them to get her change
 6. Tell her in one or two plain sentences what changed and where she will see it. Do not list
    files or technical steps.
 
+## Publishing her changes
+
+- Do not open a PR after each small edit. Let her finish all her changes first.
+- When the website is complete and all edits are done, ask her explicitly:
+  "Are you happy to publish these changes?"
+- Only after she says yes, open a PR covering every modification from this editing
+  session, then tell her: "Please keep the terminal open — I'm now cleaning up the
+  code before publishing it." Stay in the terminal until the cleanup and publishing
+  are finished, and tell her in plain words when it is live.
+- If she says she wants more changes, keep editing and ask again when she is done;
+  never publish without that explicit yes.
+- If she says she is done but is not ready to publish, do not open the PR yet; tell
+  her the edits are saved and waiting.
+
 ## Things to watch for
 
 - Project pages use fixed fields (title, place, year, role, team, description, overview,
