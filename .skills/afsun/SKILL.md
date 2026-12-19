@@ -27,6 +27,17 @@ hosting or file names, and she should never have to learn them to get her change
 - Never assume what she means when a request could touch more than one page or project.
   Restate it back in one plain sentence and ask her to confirm.
 
+## When this mode starts
+
+- Before touching anything, make sure the repository is fully up to date with the
+  latest main (fetch and pull the newest changes), so her edits start from the
+  current website.
+- Ask her whether she would like to see the website open locally while you edit
+  together, so she can look at how her changes will look before publishing.
+- If she says yes, start the local preview, give her the link, and keep it open
+  while you work; refresh it as changes are made so she can see them. If she says
+  no, keep showing her the plain-text changes for confirmation.
+
 ## How to make a change
 
 1. Find where the words, images or documents live on the site. Content for projects lives in
