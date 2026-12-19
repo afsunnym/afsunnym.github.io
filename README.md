@@ -1,0 +1,37 @@
+# afsunmehmani.com
+
+Portfolio of Afsun Mehmani: a pre-rendered SvelteKit 3 static site styled with Tailwind CSS v4.
+
+## Development
+
+The toolchain (Node 24, Playwright, Chromium) comes from the Nix `devenv` environment:
+
+```sh
+direnv allow
+npm ci
+npm run dev
+```
+
+## Gates
+
+```sh
+npm run format        # write Prettier formatting
+npm run format:check  # verify formatting
+npm run check         # svelte-check type checking
+npm run build         # build/ static output
+npm run test:responsive   # Playwright overflow/broken-image scan of build/ at 7 widths
+npm run check:responsive  # same scan with Browserless against SITE_URL (default http://localhost:5173)
+```
+
+`npm run check:responsive` talks to the Browserless worker at `BROWSERLESS_URL` (default `https://browser.llm.giugl.io`), which must reach `SITE_URL`; point it at the live site after a deploy.
+
+## Layout
+
+- `src/routes/` pages: `/`, `/work`, `/work/[slug]`, `/cv`, `/about`, `/contact`.
+- `src/lib/data/projects.ts` project records driving the work pages.
+- `static/projects/` per-project page scans, PDFs and the 15-min-city model.
+- `reference/` archived Quarto portfolio and design mockups used as source material.
+
+## Pipeline
+
+Gitea (`peperunas/afsun`) is the source of truth; pull requests run the `ci` workflow. `main` is mirrored to the public GitHub repository `afsunnym/afsunnym.github.io`, where `.github/workflows/pages.yml` builds the site and deploys it to GitHub Pages at https://afsunmehmani.com/.
